@@ -69,7 +69,26 @@ function rA360(v,id,self){
 function teamList(t){return `<div class="tl">${[['pelatih','Pelatih'],['gizi','Nutrisionis/Dietisien'],['psikolog','Psikolog'],['fisio','Fisioterapis']].map(([r,l])=>`<div><small>${l}</small>${(t[r]||[]).map(p=>`<span class="pp">${avatar(p,30)}<span><b>${esc(p.name)}</b>${p.gelar?`<small>${esc(p.gelar)}</small>`:''}</span></span>`).join('')||'<span class="hint">Belum ada</span>'}</div>`).join('')}</div>`}
 function progTable(l,compact){if(!l)return '<p class="hint" style="margin:0">Jadwal dan alasan belum diisi untuk minggu ini.</p>';if(!l.sesi?.length)return `<p><b>Tanpa sesi latihan</b> · ${weekNote(l,l.ukm)}</p>${l.alasan&&l.catatan?`<p>${esc(l.catatan)}</p>`:''}${l.komp?'Kompetisi · '+fmtD(l.komp):''}`;
  const ses=(l.sesi||[]).slice().sort((a,b)=>(a.tgl+a.jam)<(b.tgl+b.jam)?-1:1);
- return `<p class="hint" style="margin:0 0 8px">${esc(l.judul||'Program minggu '+fmtD(l.mulai))}${l.fase?' · fase '+esc(l.fase):''}${l.komp?' · kompetisi '+fmtD(l.komp):''} · oleh ${esc(l.byName||'pelatih')}</p><div class="scroll"><table class="stack"><thead><tr><th>Hari</th><th>Jam</th><th>Jenis</th><th>Isi latihan</th><th class="r">Durasi</th><th class="r">RPE</th>${compact?'':'<th>Lokasi</th>'}</tr></thead><tbody>${ses.map(s=>`<tr class="${s.tgl===today()?'today':''}"><td data-l="Hari">${s.tgl?new Date(pd(s.tgl)).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'}):'–'}</td><td data-l="Jam">${esc(s.jam||'–')}</td><td data-l="Jenis">${esc(s.jenis||'–')}</td><td data-l="Isi">${esc(s.isi||'')}</td><td data-l="Durasi" class="r">${s.dur?esc(s.dur)+' mnt':'–'}</td><td data-l="RPE" class="r">${esc(s.rpe||'–')}</td>${compact?'':`<td data-l="Lokasi">${esc(s.lok||'')}</td>`}</tr>`).join('')||'<tr><td colspan="7">Belum ada sesi.</td></tr>'}</tbody></table></div>${l.catatan?`<p style="margin:8px 0 0;white-space:pre-line">${esc(l.catatan)}</p>`:''}`}
+ const header=compact?'<th>Hari & jam</th><th>Latihan</th><th class="r">Beban</th>':
+   '<th>Hari</th><th>Jam</th><th>Jenis</th><th>Isi latihan</th><th class="r">Durasi</th><th class="r">RPE</th><th>Lokasi</th>';
+ const rows=ses.map(s=>{
+   const day=s.tgl?pd(s.tgl).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'}):'–';
+   const time=esc(s.jam||'–'),type=esc(s.jenis||'–'),content=esc(s.isi||'');
+   const duration=s.dur?esc(s.dur)+' mnt':'–',rpe=esc(s.rpe||'–');
+   const cells=compact?`
+     <td><b>${day}</b><small>${time}</small></td>
+     <td><b>${type}</b><small>${content}</small></td>
+     <td class="r"><b>${duration}</b><small>RPE ${rpe}</small></td>`:`
+     <td data-l="Hari">${day}</td><td data-l="Jam">${time}</td>
+     <td data-l="Jenis">${type}</td><td data-l="Isi">${content}</td>
+     <td data-l="Durasi" class="r">${duration}</td><td data-l="RPE" class="r">${rpe}</td>
+     <td data-l="Lokasi">${esc(s.lok||'')}</td>`;
+   return `<tr class="${s.tgl===today()?'today':''}">${cells}</tr>`;
+ }).join('');
+ return `<p class="hint" style="margin:0 0 8px">${esc(l.judul||'Program minggu '+fmtD(l.mulai))}${l.fase?' · fase '+esc(l.fase):''}${l.komp?' · kompetisi '+fmtD(l.komp):''} · oleh ${esc(l.byName||'pelatih')}</p>
+ <div class="scroll"><table class="${compact?'weekSummary':'stack weekFull'}"><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div>
+ ${l.catatan?`<p style="margin:8px 0 0;white-space:pre-line">${esc(l.catatan)}</p>`:''}`
+}
 
 /* ---------- Langkah pengisian atlet ---------- */
 function rIsi360(v){

@@ -62,6 +62,12 @@ Versi server berjalan pada localhost. Tidak ada publikasi, integrasi SSO, pengir
 
 Sebelum memakai data kesehatan nyata, lakukan kajian privasi, validasi klinis, pengujian keamanan dan peninjauan izin akses. Siapkan infrastruktur HTTPS, autentikasi kampus dan verifikasi identitas, pencadangan terenkripsi, pengelolaan persetujuan, audit akses dan kebijakan retensi. Penyimpanan basis data lokal belum terenkripsi. Jangan sajikan folder sumber yang berisi basis data lewat server berkas statis.
 
+## Keterbacaan dan tema
+
+Tampilan mengikuti tema perangkat. Jika penampil HTML menetapkan atribut `data-theme="dark"` atau `data-theme="light"` pada elemen `html`, seluruh palet mengikuti tema tersebut. Peramban lama tanpa dukungan CSS `light-dark()` menggunakan palet terang.
+
+Untuk memeriksa kontras, jalankan `python build.py` lalu `python tests/contrast.py` dengan Playwright Python dan Chromium terpasang. Pengujian menggunakan data demo di peramban sementara, mencakup tampilan desktop, ponsel, tema yang dipaksakan penampil, dan menu sesuai peran. Target pengujian teks pada warna latar solid adalah 4,5 banding 1. Periksa pula teks di atas foto dan gradasi secara visual.
+
 ## Pengembangan
 - portal.js, portal.css dan photo.js menangani pendaftaran dan foto. access.js dan server.py mengatur akun dan izin. test_roles.py menguji cakupan tiap peran dengan data sementara.
 - Gunakan `python build.py` untuk membuat berkas demo tunggal dan arsip sumber di folder dist sejajar dengan direktori sumber.

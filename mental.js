@@ -79,10 +79,10 @@ function mentalBadge(){if(S.role==='atlet'){const id=meId();return id&&!mtItems(
  if(['admin','psikolog'].includes(S.role))return vis().filter(a=>mtAlerts(a.id).length).length;return 0}
 
 /* ---------- grafik & elemen bersama ---------- */
-function svgLine(days,series,max,opt={}){const W=640,H=opt.h||180,l=30,r=8,t=10,b=24,n=days.length;const X=i=>l+(n<2?0:i*(W-l-r)/(n-1)),Y=v=>t+(1-v/max)*(H-t-b);
+function svgLine(days,series,max,opt={}){const W=640,H=opt.h||180,l=36,r=32,t=12,b=28,n=days.length;const X=i=>l+(n<2?0:i*(W-l-r)/(n-1)),Y=v=>t+(1-v/max)*(H-t-b);
  const ticks=opt.ticks||[0,max/2,max];const step=Math.max(1,Math.ceil(n/7));
- return `<svg viewBox="0 0 ${W} ${H}" class="lc" role="img" aria-label="${esc(opt.label||'Grafik')}">${ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${f1(v,0)}</text>`).join('')}
- ${days.map((d,i)=>i%step===0||i===n-1?`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${esc(fmtS(d))}</text>`:'').join('')}
+ return `<svg viewBox="0 0 ${W} ${H}" class="lc" role="img" aria-label="${esc(opt.label||'Grafik')}">${ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="15" fill="var(--mut)">${f1(v,0)}</text>`).join('')}
+ ${days.map((d,i)=>(i%step===0&&n-i>step/2)||i===n-1?`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="15" fill="var(--mut)">${esc(fmtS(d))}</text>`:'').join('')}
  ${series.map(s=>{let seg=[],out='';s.v.forEach((v,i)=>{if(v==null){if(seg.length)out+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" points="${seg.join(' ')}"/>`;seg=[]}else seg.push(X(i)+','+Y(v))});if(seg.length)out+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" points="${seg.join(' ')}"/>`;return out+s.v.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="${s.c}"><title>${esc(fmtS(days[i]))}: ${f1(v)}</title></circle>`).join('')}).join('')}</svg>
  <div class="lgd">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`}
 const lastDays=n=>Array.from({length:n},(_,i)=>addDays(today(),i-n+1));
