@@ -1,0 +1,24 @@
+# Private data and local configuration
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+uploads/
+backups/
+*.log
+
+# Python and generated output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+.DS_Store

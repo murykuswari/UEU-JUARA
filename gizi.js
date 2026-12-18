@@ -19,12 +19,22 @@ function delDaftar(id){S.D.delete(id);if(db&&S.mode!=='lokal')db.doc('daftar/'+i
 
 /* ================= scope: clubs & athletes ================= */
 const clubName=id=>S.K.get(id)?.name||(id?'UKM tidak dikenal':'Tanpa UKM');
-function scopeIds(){const all=[...S.K.values()].sort(byName).map(k=>k.id);if(S.real==='atlet'||(S.real==='admin'&&!STAFF.includes(S.role)))return all;const p=S.PR.get(actUid())||{};return p.allUkm?all:(p.ukmList||[]).filter(id=>S.K.has(id))}
-function inScope(a){if(S.club)return a.club===S.club;if(S.real==='admin'&&!STAFF.includes(S.role))return true;return scopeIds().includes(a.club)}
+function scopeIds(){
+ const all=[...S.K.values()].sort(byName).map(k=>k.id);
+ if(S.role==='admin'||offices.includes(S.role))return all;
+ const p=S.PR.get(meId())||{};
+ if(S.role==='atlet')return all.filter(k=>k===p.ukm);
+ if(p.role!==S.role||!p.approved)return [];
+ return p.allUkm?all:all.filter(k=>p.ukmList?.includes(k));
+}
+function inScope(a){
+ if(S.role==='atlet')return a.id===meId();
+ return (!S.club||a.club===S.club)&&(S.role==='admin'||offices.includes(S.role)||scopeIds().includes(a.club));
+}
 const vis=()=>[...S.A.values()].filter(inScope).sort(byName);
 function cur(){const a=S.A.get(S.cur);if(a&&inScope(a))return a;const f=vis()[0];S.cur=f?f.id:null;return f}
 const athId=()=>S.role==='atlet'?(S.real==='atlet'?S.uid:S.asAth):(cur()||{}).id;
-const staff=()=>['admin','gizi','pelatih','psikolog','fisio'].includes(S.role);
+const staff=()=>S.role==='admin'||offices.includes(S.role)||STAFF.includes(S.role);
 const isUnread=(a,i)=>!(a.rev&&a.rev[i.id])&&(typeOf(i)!=='harian'||dayDiff(i.d,today())<=2);
 const unreadOf=a=>(S.C.get(a.id)||[]).filter(i=>isUnread(a,i));
 function caborOptions(){const s=new Set(CABOR.map(c=>c[0]));[...S.K.values()].forEach(k=>(k.cabors||[]).forEach(x=>s.add(x)));return [...s]}
@@ -34,7 +44,7 @@ function addCabor(club,name){const k=S.K.get(club);name=tx(name);if(!k||!name)re
 /* ================= navigation ================= */
 const VG=[['cekadime','Cek ADIME'],['inGizi','Input nutrisionis'],['masuk','Data masuk'],['program','Kesimpulan & program'],['tim','Dasbor tim'],['banding','Perbandingan'],['profil','Profil atlet'],['ringkas','Ringkasan'],['adime','ADIME'],['ekspor','Ekspor']];
 const FT_ATL=['harian','makan','keringat','mingguan','tubuh','suplemen'],FT_PEL=['latihan','performa','observasi','harian','keringat','tubuh','suplemen'],FT_ALL=['tubuh','keringat','suplemen','makan','harian','mingguan','latihan','performa','observasi'];
-function picker(){if(!staff())return '';const list=vis();return `<label class="sr" for="pick">Atlet</label><select id="pick">${list.map(a=>`<option value="${esc(a.id)}" ${a.id===(cur()||{}).id?'selected':''}>${esc(a.name||'Tanpa nama')}${S.club?'':' · '+esc(clubName(a.club))}</option>`).join('')}</select>${S.role!=='pelatih'?'<button class="ghost" id="btnNew">+ Atlet baru</button>':''}`}
+function picker(){if(!staff())return '';const list=vis();return `<label class="sr" for="pick">Atlet</label><select id="pick">${list.map(a=>`<option value="${esc(a.id)}" ${a.id===(cur()||{}).id?'selected':''}>${esc(a.name||'Tanpa nama')}${S.club?'':' · '+esc(clubName(a.club))}</option>`).join('')}</select>${!useServer&&S.role!=='pelatih'?'<button class="ghost" id="btnNew">+ Atlet baru</button>':''}`}
 /* ================= ADIME CHECK DASHBOARD ================= */
 function rCekAdime(v){
  const all=vis().map(a=>({a,...adimeChecks(a),k:ckStats(a,S.C.get(a.id)),un:unreadOf(a).length}));
@@ -54,7 +64,7 @@ function rCekAdime(v){
  const detail=r=>`<tr class="det"><td colspan="8"><div class="detg">${STP.map(([k,n])=>`<div><h5>${stN(k)} · ${n}</h5><ul>${r.L.filter(x=>x.step===k).map(x=>`<li><span class="ic ck-${x.ok?'ok':x.sev===2?'miss':'warn'}" aria-hidden="true">${x.ok?'✓':x.sev===2?'✕':'!'}</span><span>${esc(x.text)}</span></li>`).join('')}</ul></div>`).join('')}
   <div><h5>Ringkas</h5><dl><dt>UKM</dt><dd>${esc(clubName(r.a.club))}</dd><dt>Cabor</dt><dd>${esc(r.a.sport||'–')}${r.a.nomor?' · '+esc(r.a.nomor):''}</dd><dt>Kategori</dt><dd>${esc(katName(katOf(r.a.sport)))}</dd><dt>Asesmen</dt><dd>${fmtD(r.a.date)}</dd><dt>Kunjungan tersimpan</dt><dd>${fmtD(r.lastV)}</dd><dt>Check-in</dt><dd>${r.k.last?fmtS(r.k.last.d):'–'} · ${r.k.n7}/7 hari</dd><dt>Belum dibaca</dt><dd>${r.un} kiriman</dd><dt>Red flag</dt><dd style="color:${r.c.rf.length?'var(--l4)':''}">${esc(r.c.rf.join('; ')||'tidak ada')}</dd></dl>
   <div class="row"><button class="pri sm" data-fix="${esc(r.a.id)}|${(r.open[0]||{}).tab||'asesmen'}">Buka ADIME</button><button class="ghost sm" data-open="${esc(r.a.id)}">Profil</button>${r.un?`<button class="ghost sm" data-ibatlet="${esc(r.a.id)}">Data masuk</button>`:''}</div></div></div></td></tr>`;
- v.innerHTML=`<div class="bar"><label class="sr" for="fKat">Kategori</label><select id="fKat"><option value="">Semua kategori cabor</option>${KAT.filter(([k])=>kats.includes(k)).map(([k,n])=>`<option value="${k}" ${S.kat===k?'selected':''}>${esc(n)}</option>`).join('')}</select><label class="sr" for="fQ">Cari</label><input id="fQ" placeholder="Cari nama atau cabor" value="${esc(S.filter)}" style="max-width:240px">${S.role!=='pelatih'?'<button class="ghost" id="btnNew">+ Atlet baru</button>':''}</div>
+ v.innerHTML=`<div class="bar"><label class="sr" for="fKat">Kategori</label><select id="fKat"><option value="">Semua kategori cabor</option>${KAT.filter(([k])=>kats.includes(k)).map(([k,n])=>`<option value="${k}" ${S.kat===k?'selected':''}>${esc(n)}</option>`).join('')}</select><label class="sr" for="fQ">Cari</label><input id="fQ" placeholder="Cari nama atau cabor" value="${esc(S.filter)}" style="max-width:240px">${!useServer&&S.role!=='pelatih'?'<button class="ghost" id="btnNew">+ Atlet baru</button>':''}</div>
  <p class="lead">${full} dari ${N} catatan ADIME ${esc(S.club?clubName(S.club):'')} lengkap${urgent?`; ${urgent} atlet punya langkah yang wajib diperbaiki`:''}${late?`, ${late} jadwal pantau terlewat`:''}.</p>
  <div class="sumband"><div class="card ringc" style="margin:0"><div class="ring" role="img" aria-label="Rata-rata kelengkapan ${f1(avgP,0)} persen"><svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="84" cy="84" r="70" fill="none" stroke="var(--l${pcol(avgP)})" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(avgP/100*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${f1(avgP,0)}%</b></div><p><b>Rata-rata kelengkapan ADIME</b></p><p class="hint" style="margin:0">${full} lengkap · ${N-full} belum · ${N} atlet</p></div>
   <div class="steps">${stepStat.map(s=>`<div class="stc ck-${s.st}"><h4>${stN(s.k)} · ${s.n}<span>${s.c[0]}/${N}</span></h4><div class="big">${f1(N?s.c[0]/N*100:0,0)}<small>% lengkap</small></div><div class="dist">${s.c.map((n,i)=>n?`<i style="width:${n/N*100}%;background:var(--l${[1,2,4][i]})"></i>`:'').join('')}</div><div class="cnt"><span><b>${s.c[0]}</b> lengkap</span><span><b>${s.c[1]}</b> perlu dilengkapi</span><span><b>${s.c[2]}</b> wajib diperbaiki</span></div><div class="top1">${s.top?`Paling sering: <b>${esc(CODE[s.top[0]])}</b> (${s.top[1]} atlet)`:'Tidak ada masalah di langkah ini.'}</div></div>`).join('')}</div></div>
@@ -95,7 +105,7 @@ function rMasuk(v){
  const ids=scopeIds();const regN=[...S.D.values()].filter(d=>S.club?d.club===S.club:ids.includes(d.club)).length;
  v.innerHTML=`<p class="lead" style="margin-top:18px">${unN?`${unN} kiriman belum dibaca dari ${rowsA.filter(r=>r.un).length} atlet`:'Semua kiriman sudah dibaca'}${last?`; terakhir masuk ${fmtT(last)}`:''}.</p>
  <div class="kpis"><div class="kpi"><div class="t">Belum dibaca</div><div class="n" style="color:${unN?'var(--l3)':''}">${unN}</div><div class="s">check-in 3 hari terakhir dan semua isian lain</div></div><div class="kpi"><div class="t">Kiriman 7 hari</div><div class="n">${wk}</div><div class="s">dari ${as.length} atlet</div></div><div class="kpi"><div class="t">Kepatuhan check-in</div><div class="n">${comp==null?'–':f1(comp,0)}<small>%</small></div><div class="s">rata-rata 7 hari terakhir</div></div><div class="kpi"><div class="t">Tidak mengirim ≥3 hari</div><div class="n" style="color:${quiet?'var(--l3)':''}">${quiet}<small>atlet</small></div><div class="s">perlu diingatkan</div></div></div>
- 
+
  <div class="card"><h3>Analisis data kiriman atlet</h3><p class="hint">Dihitung dari semua yang dikirim atlet atau pelatih: check-in harian (wellness, berat, urine, tidur, beban latihan = menit × RPE), uji keringat dan laporan mingguan. ACWR = beban 7 hari ÷ rata-rata mingguan 28 hari.</p>
   <div class="scroll"><table class="mtx"><thead><tr><th>Atlet</th><th title="Check-in · makan · keringat · mingguan · tubuh, 14 hari">Kiriman 14 hr</th><th>Kepatuhan</th><th>Wellness 7 hr</th><th>ΔBB 4 mgg</th><th>Urine 7 hr</th><th>Tidur 7 hr</th><th>Beban 7 hr</th><th>ACWR</th><th>Keringat terakhir</th><th>Belum dibaca</th></tr></thead><tbody>${rowsA.map(r=>`<tr><th scope="row"><a href="#" class="nm" data-open="${esc(r.a.id)}">${esc(r.a.name)}</a><div class="hint" style="margin:0;font-weight:400">${esc(r.a.sport||'')}</div></th><td class="mx" style="--c:var(--l0)" title="harian · makan · keringat · mingguan · tubuh">${['harian','makan','keringat','mingguan','tubuh'].map(x=>r.cnt[x]).join(' · ')}</td>${cell(r.k.comp14,r.k.comp14>=70?1:r.k.comp14>=40?2:3,f1(r.k.comp14,0)+'%')}${cell(r.k.well7,r.k.well7>=70?1:r.k.well7>=50?2:r.k.well7>=35?3:4,f1(r.k.well7,0)+'%')}${cell(r.k.dwt,r.k.dwt>-2?1:r.k.dwt>-5?2:3,(r.k.dwt>0?'+':'')+f1(r.k.dwt)+'%')}${cell(r.k.urine7,r.k.urine7<=3?1:r.k.urine7<=4.5?2:3,f1(r.k.urine7))}${cell(r.k.sleep7,r.k.sleep7>=7?1:r.k.sleep7>=6?2:3,f1(r.k.sleep7)+' j')}${cell(r.k.load7||null,1,f1(r.k.load7,0)+' AU')}${cell(r.k.acwr,r.k.acwr>=0.8&&r.k.acwr<=1.3?1:r.k.acwr<=1.5?2:3,f1(r.k.acwr,2))}${cell(r.sw,r.sw<1?1:r.sw<2?2:r.sw<3?3:4,f1(r.sw)+'%')}<td class="mx" style="--c:var(--l${r.un?3:0})">${r.un?`<button class="ghost sm" data-ibatlet="${esc(r.a.id)}">${r.un}</button>`:'0'}</td></tr>`).join('')||'<tr><td colspan="11">Belum ada atlet.</td></tr>'}</tbody></table></div>
   ${finds.length?`<h4 style="font-size:15px;margin:16px 0 8px">Temuan otomatis dari kiriman</h4><ul class="kf">${finds.slice(0,12).map(f=>`<li>${chip(f[0])} <b>${esc(f[1].name)}</b>: ${esc(f[2])}</li>`).join('')}</ul>`:''}</div>
@@ -295,8 +305,8 @@ document.addEventListener('change',e=>{
  if(el.dataset.sr){if(el.dataset.sr[0]==='a'&&el.tagName!=='SELECT')refreshSup();return}
  if(el.dataset.pst){const a=cur(),key=el.dataset.pst,r=allRecs(a).find(x=>x.key===key);a.prog=a.prog||{};const p=a.prog[key]||{};a.prog[key]={...p,st:el.value,by:S.meName||ROLES[S.role],at:Date.now(),...(r&&['disetujui','berjalan'].includes(el.value)?{snap:{t:r.t,det:r.det,pj:r.pj,dur:r.dur,ind:r.ind,area:r.area,pri:r.pri,med:r.med}}:{})};saveRec(a);toast('Status: '+PST.find(x=>x[0]===el.value)[1]);render();return}
  if(el.id==='pick'){S.cur=el.value;S.draft=null;render();return}
- if(el.id==='clubSel'){S.club=el.value;S.cur=null;S.sport='';S.kat='';S.ib.a='';render();return}
- if(el.id==='roleSel'){S.role=el.value;S.view='';S.club='';S.cur=null;S.draft=null;S.coach=el.value==='pelatih';render();window.scrollTo({top:0});return}
+ if(el.id==='clubSel'){S.club=el.value;esaClearForms();S.cur=null;S.sport='';S.kat='';S.ib.a='';render();return}
+ if(el.id==='roleSel'){S.role=el.value;esaClearForms();S.view='';S.club='';S.cur=null;S.draft=null;S.coach=el.value==='pelatih';render();window.scrollTo({top:0});return}
  if(el.id==='ck-d'){const items=sortCk(S.C.get(athId()));const ex=items.find(i=>i.d===el.value);S.draft=ex?clone(ex):Object.assign(S.draft,{d:el.value,id:uid()});render();return}
  if(el.id==='fSport'){S.sport=el.value;render();return}
  if(el.id==='fKat'){S.kat=el.value;S.sport='';render();return}
@@ -361,7 +371,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.delme!=null){const a=cur();a.me.splice(+t.dataset.delme,1);saveRec(a);render();return}
  const a=cur();
  switch(t.id){
-  case 'btnNew':{const club=S.club||scopeIds()[0]||'';if(!club&&S.K.size){toast('Pilih UKM dulu di kanan atas');break}const n=newRec('',club);n.name='Atlet baru';S.A.set(n.id,n);S.cur=n.id;saveRec(n);S.tab='asesmen';go('adime');setTimeout(()=>{const f=$('f-name');if(f){f.focus();f.select()}},50);break}
+  case 'btnNew':{if(S.mode==='lokal'){esaNewAthlete();break}const club=S.club||scopeIds()[0]||'';if(!club&&S.K.size){toast('Pilih UKM dulu di kanan atas');break}const n=newRec('',club);n.name='Atlet baru';S.A.set(n.id,n);S.cur=n.id;saveRec(n);S.tab='asesmen';go('adime');setTimeout(()=>{const f=$('f-name');if(f){f.focus();f.select()}},50);break}
   case 'btnSample':{const g=genSamples();let n=0;g.K.forEach(k=>{if(!S.K.has(k.id)){S.K.set(k.id,k);saveClub(k)}});g.recs.forEach(r=>{if(!S.A.has(r.id)){S.A.set(r.id,r);saveRec(r);n++;if(g.C[r.id]){S.C.set(r.id,g.C[r.id]);saveCk(r.id)}}});g.M.forEach(m=>{if(!S.M.has(m.id))saveKomen(m)});S.cur=null;toast(n+' atlet contoh di 2 UKM contoh ditambahkan');render();break}
   case 'btnMigrate':{(S.oldDocs||[]).forEach(r=>{const n=Object.assign(newRec(),r);n.club=n.club||S.club||'';n.visits=n.visits||(r.hist||[]).map(h=>({d:h.d,sc:h.sc,a:h.a,dd:h.dd,i:h.i,m:h.m,lv:h.lv}));delete n.hist;S.A.set(n.id,n);saveRec(n)});S.oldDocs=[];S.cur=null;render();toast('Data dipindahkan');break}
   case 'pxAdd':{const ti=tx($('px-t').value);if(!ti){toast('Isi judul rekomendasi');break}a.progX=a.progX||[];a.progX.push({key:'x'+uid(),pri:+$('px-pri').value||2,area:'Nutrisionis',t:ti,det:$('px-d').value.split('\n').map(x=>x.trim()).filter(Boolean),pj:$('px-pj').value.split(',').map(x=>x.trim()).filter(Boolean),dur:tx($('px-dur').value)||'–',ind:tx($('px-ind').value)||'–'});saveRec(a);toast('Rekomendasi ditambahkan');render();break}
@@ -405,4 +415,3 @@ function relink(a,newId){
  saveRec(n);saveCk(key);if(db&&S.mode!=='lokal'){db.doc('atlet/'+oldKey).delete().catch(()=>{});db.doc('cek/'+oldKey).delete().catch(()=>{})}
  toast(newId?'Akun atlet tertaut':'Tautan dilepas');render();
 }
-

@@ -1,5 +1,5 @@
 'use strict';
-/* ================= UEU JUARA · Risiko cedera & kesiapan ================= */
+/* ================= ESA JUARA · Risiko cedera & kesiapan ================= */
 Object.assign(S,{CP:new Map(),cdTab:'w',cdf:{w:{},r:{},o:{},h:{}},cdDirty:false,cdDone:null});
 const CLV=['Hijau','Kuning','Oranye','Merah'];
 const READY=[['Penuh sesuai rencana','Siap'],['Penuh + program preventif','Siap, dipantau harian'],['Dimodifikasi: volume/intensitas dikurangi','Keputusan bersama medis–pelatih'],['Rehabilitasi saja','Tidak']];

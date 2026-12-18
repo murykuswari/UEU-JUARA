@@ -4,7 +4,7 @@ const LV={1:{n:'Hijau',t:'Optimal',w:10},2:{n:'Kuning',t:'Risiko ringan',w:4},3:
 const CHO={1:[3,5,'ringan (teknik/skill)'],2:[5,7,'sedang (~1 jam/hari)'],3:[6,10,'tinggi (1–3 jam/hari)'],4:[8,12,'sangat tinggi (>4–5 jam/hari)']};
 const DOM=[['A1','Energi & EA'],['A2','Makronutrien'],['A3','Antropometri'],['A4','Biokimia'],['A5','Hidrasi'],['A6','Klinis & REDs'],['A7','Perilaku']];
 const URINE=['#fdfbe3','#fbf6b4','#f6ee8a','#efe064','#e6cd3f','#d8b52b','#c49a1f','#a97d16'];
-const ROLES={admin:'Admin',gizi:'Nutrisionis/Dietisien',pelatih:'Pelatih',psikolog:'Psikolog',fisio:'Fisioterapis',atlet:'Atlet'};
+const ROLES={admin:'Admin',biro:'Biro Kemahasiswaan',kabag:'Kabag Prestasi',adminkm:'Admin Kemahasiswaan',pengurus:'Pengurus UKM',gizi:'Nutrisionis/Dietisien',pelatih:'Pelatih',psikolog:'Psikolog',fisio:'Fisioterapis',atlet:'Atlet'};
 
 /* ================= helpers ================= */
 const $=id=>document.getElementById(id);
