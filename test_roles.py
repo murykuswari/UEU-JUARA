@@ -55,6 +55,47 @@ class AccessRules(unittest.TestCase):
         self.assertNotIn('profil/b',docs)
         self.assertNotIn('mental/b',docs)
 
+    def test_staff_card(self):
+        coach={**self.staff,'role':'pelatih','disabled':False,'ukmList':['a','b'],'ig':'nama_uji',
+               'str':'privat','lisensi':'Pelatih tingkat 2','bio':'Tentang pelatih'}
+        server.write(self.db,self.owner,'ukm/c',{'name':'Ketiga'})
+        server.put(self.db,'profil/staff',coach)
+        athlete=server.get(self.db,'profil/a')
+        docs=server.visible_docs(self.db,athlete)
+        public=docs['profil/staff']
+        self.assertEqual(public['cardTotals'],{'athletes':2,'clubs':2})
+        self.assertEqual(public['ukmList'],['a'])
+        self.assertEqual(public['lisensi'],coach['lisensi'])
+        self.assertEqual(public['bio'],coach['bio'])
+        self.assertNotIn('ig',public)
+        self.assertNotIn('str',public)
+        self.assertNotIn('profil/b',docs)
+        self.assertNotIn('ukm/b',docs)
+        server.write(self.db,coach,'profil/staff',{**coach,'disabled':True,'igPublik':'ya','cardTotals':{'athletes':80}})
+        self.assertFalse(server.get(self.db,'profil/staff')['disabled'])
+        self.assertNotIn('cardTotals',server.get(self.db,'profil/staff'))
+        self.assertEqual(server.visible_docs(self.db,athlete)['profil/staff']['ig'],'nama_uji')
+        server.put(self.db,'profil/staff',{**coach,'allUkm':True})
+        self.assertEqual(server.visible_docs(self.db,athlete)['profil/staff']['cardTotals']['clubs'],3)
+
+    def test_week_plans(self):
+        coach={**self.staff,'role':'pelatih'}
+        plan={'ukm':'a','mulai':'2026-12-14','sesi':[{'tgl':'2026-12-20','jam':'08:30'}]}
+        for invalid in [{'ukm':'b'}, {'sesi':[]}, {'sesi':[],'alasan':' '},
+                        {'mulai':'2026-12-15'}, {'sesi':[{'tgl':'2026-12-21','jam':'08:30'}]},
+                        {'sesi':[{'tgl':'2026-12-14','jam':'25:00'}]}]:
+            with self.subTest(invalid=invalid), self.assertRaises(server.HTTPException):
+                server.write(self.db,coach,'latihan/week1',{**plan,**invalid})
+        with self.assertRaises(server.HTTPException):
+            server.write(self.db,self.staff,'latihan/week1',plan.copy())
+        server.write(self.db,coach,'latihan/week1',plan.copy())
+        with self.assertRaises(server.HTTPException):
+            server.write(self.db,coach,'latihan/other',plan.copy())
+        server.write(self.db,coach,'latihan/week1',{**plan,'sesi':[],'alasan':'GOR direnovasi'})
+        docs=server.visible_docs(self.db,server.get(self.db,'profil/a'))
+        self.assertEqual(docs['latihan/week1']['alasan'],'GOR direnovasi')
+        self.assertNotIn('latihan/week1',server.visible_docs(self.db,server.get(self.db,'profil/b')))
+
     def test_primary(self):
         self.assertTrue(server.primary(self.db,self.owner))
         self.assertFalse(server.primary(self.db,{**self.staff,'role':'admin'}))

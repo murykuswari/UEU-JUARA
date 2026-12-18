@@ -12,8 +12,53 @@ const esaArea=()=>({gizi:'G',psikolog:'M',fisio:'C'})[S.role];
 const esaLevel=r=>esaArea()?r[esaArea()].lv:r.lv;
 function esaClearForms(){
   Object.assign(S,{cdf:{w:{},r:{},o:{},h:{}},cpDraft:null,edit:null,latEdit:null,latUkm:null,ukmOpen:null,draft:null,mtf:null,mtDone:null,mtRes:null,cdDone:null,cdDirty:false,dirQ:''});
-  esaUI.area='';esaUI.filter='all';
+  esaUI.area='';esaUI.filter='all';esaUI.rosterTop=0;esaUI.teamBack=null;esaUI.lastNutrition=null;
 }
+// Individual modules keep the same athlete selector and role-checked tabs.
+const nutritionViews=['profil','inGizi','inPelatih','adime','program','ringkas','ekspor'];
+const isIndividual=view=>['a360','mtAtlet','cdAtlet',...nutritionViews].includes(view);
+const inDetail=()=>staff()&&!viewer()&&isIndividual(S.view);
+function rememberTeam(next){
+  if(!staff()||viewer()||!isIndividual(next)||inDetail())return;
+  const team=['gizi','mental','cedera'].includes(secOf(S.view));
+  esaUI.teamBack=team?{view:S.view,y:window.scrollY}:null;
+  esaUI.rosterTop=S.view==='direktori'?window.scrollY:0;
+  esaUI.lastNutrition=null;
+}
+function menuButton(id,label,active=S.view===id){
+  return `<button data-view="${id}" aria-current="${active}">${label}</button>`;
+}
+function nutritionMenu(){
+  const items=GZ[S.role].filter(([v])=>nutritionViews.includes(v));
+  if(!items.length)return '';
+  if(items.length===1)return nutritionViews.includes(S.view)?'':menuButton(...items[0]);
+  return `<select aria-label="Menu gizi atlet" id="nutritionMenu">
+    ${nutritionViews.includes(S.view)?'':'<option value="">Gizi per atlet</option>'}
+    ${items.map(([v,title])=>`<option value="${v}" ${S.view===v?'selected':''}>${title}</option>`).join('')}</select>`;
+}
+function detailNav(){
+  const nutrition=nutritionViews.includes(S.view);
+  if(nutrition)esaUI.lastNutrition=S.view;
+  const nutritionTab=canView(esaUI.lastNutrition)?esaUI.lastNutrition:nutritionViews.find(canView);
+  const tabs=[['a360','Ringkasan'],[nutritionTab,'Gizi'],['mtAtlet','Mental'],['cdAtlet','Cedera']];
+  return `<div class="wrap profileNav">
+    <button id="toRoster">← ${esaUI.teamBack?'Kembali ke tim':'Daftar atlet'}</button>${picker(true)}
+    <div class="profileTabs">${tabs.filter(([v])=>v&&canView(v)).map(([v,label])=>menuButton(v,label)).join('')}</div>
+    ${nutrition?nutritionMenu():''}</div>`;
+}
+function teamNutritionNav(){
+  const tabs=GZ[S.role].filter(([v])=>!nutritionViews.includes(v));
+  return `<div class="wrap teamNav">${tabs.map(([v,label])=>menuButton(v,label)).join('')}
+    ${canView('inGizi')?menuButton('inGizi','Input nutrisionis'):''}${nutritionMenu()}</div>`;
+}
+document.addEventListener('change',event=>{
+  if(event.target.id==='nutritionMenu'&&event.target.value)go(event.target.value);
+});
+document.addEventListener('click',event=>{
+  if(!event.target.closest('#toRoster'))return;
+  const back=esaUI.teamBack;
+  go(back?.view||'direktori');window.scrollTo({top:back?.y??esaUI.rosterTop??0});
+});
 function esaNav(secs,cs,badge){
   const sections=[
     ['Menu utama',[['beranda','layout-dashboard','Beranda'],['isi','clipboard-list','Kuesioner'],['atlet','users','Atlet'],['ukm','trophy','UKM olahraga'],['latihan','calendar-days','Program latihan']]],
@@ -21,6 +66,7 @@ function esaNav(secs,cs,badge){
     ['Manajemen',[['tim','contact-round','Pendamping'],['admin','settings','Kelola akses'],['saya','user-round','Profil saya']]]
   ];
   $('nav').innerHTML=sections.map(([group,items])=>{
+    if(group==='Pemantauan'&&cs==='atlet'&&inDetail())return '';
     const links=items.filter(([key])=>secs.some(([s])=>s===key)).map(([key,icon,label])=>
       `<button data-view="${esaFirst(key)}" aria-current="${key===cs}">${esaIcon(icon)}${label}${badge(key)}</button>`).join('');
     return links?`<div class="menuGroup"><div>${group}</div>${links}</div>`:'';
@@ -110,7 +156,7 @@ function esaDashboard(v){
   const focus=esaAreas.find(a=>a[0]===esaArea());
   const name=(pr(meId()).name||S.meName||'Admin').trim().split(/\s+/)[0];
   const full=R.filter(r=>!r.ob.left.length).length,ver=R.filter(r=>S.V.get(r.p.uid)?.state==='valid').length;
-  const planned=K.filter(k=>curProg(k.id)?.mulai===weekStart()).length;
+  const planned=K.filter(k=>curProg(k.id)?.sesi.length).length;
   const pending=mainAdmin()?pendingStaff().length:0;
   const stats=[
     ['users','Total atlet',R.length,'data-list="all"'],
@@ -131,7 +177,7 @@ function esaDashboard(v){
    ${!admin&&!K.length?'<div class="warn">Pilih UKM yang Anda dampingi di <button data-view="profilsaya">Profil saya</button></div>':''}
    <div class="esaSplit">${esaBarPanel(R)}${esaQueue(A)}</div>
    ${pending?`<button data-view="persetujuan" class="pendingNote">${esaIcon('shield-check',19)}${pending} pengajuan akun menunggu persetujuan <b>Tinjau ${esaIcon('arrow-right',16)}</b></button>`:''}
-   <div class="progressRow">${[['Profil lengkap',full,R.length,'data-list="complete"'],useServer?['Profil belum lengkap',R.length-full,R.length,'data-list="incomplete"']:['Email terverifikasi',ver,R.length,'data-list="verified"'],['Program minggu ini',planned,K.length,'data-view="latihan"']].map(([label,n,total,attr])=>`<button ${attr}><span>${label}<b>${n} / ${total}</b></span><progress value="${n}" max="${total||1}"></progress></button>`).join('')}</div>
+   <div class="progressRow">${[['Profil lengkap',full,R.length,'data-list="complete"'],useServer?['Profil belum lengkap',R.length-full,R.length,'data-list="incomplete"']:['Email terverifikasi',ver,R.length,'data-list="verified"'],['UKM dengan jadwal latihan',planned,K.length,'data-view="latihan"']].map(([label,n,total,attr])=>`<button ${attr}><span>${label}<b>${n} / ${total}</b></span><progress value="${n}" max="${total||1}"></progress></button>`).join('')}</div>
    ${coach?teamBoard(R):''}${esaRecap(K,R)}
    ${admin?`<details class="card"><summary>Beban pendamping · seluruh UKM dampingan</summary>${staffLoadTable(st)}</details>
    ${mainAdmin()&&sampleAccounts().length?`<details class="card"><summary>Akun contoh untuk uji coba</summary>${sampleCard()}</details>`:''}`:''}`;
@@ -154,14 +200,14 @@ function rDirektori(v){
   };
   const list=key==='priority'?esaPriority(rows):rows.filter(filters[key]||(r=>(level(r)||0)===Number(key)));
   const area=esaAreas.find(([x])=>x===(esaUI.area||esaArea()));
-  v.innerHTML=`<div class="dirTitle"><h2>Direktori atlet</h2><p>Pilih atlet untuk melihat profil 360°. ${area?'Filter level berdasarkan '+area[2].toLowerCase()+'.':''}</p></div>
+  v.innerHTML=`<div class="dirTitle"><h2>Direktori atlet</h2><p>Pilih nama untuk melihat profil dan hasil pemantauan. ${area?'Filter level berdasarkan '+area[2].toLowerCase()+'.':''}</p></div>
     <div class="bar"><input type="search" id="dirQ" aria-label="Cari atlet" placeholder="Cari nama, UKM, atau cabor" value="${esc(S.dirQ)}" style="max-width:320px">
      <select id="dirLevel" aria-label="Filter atlet">${Object.entries(modes).sort(([a],[b])=>Number(b==='all')-Number(a==='all')).map(([value,text])=>`<option value="${value}" ${key===value?'selected':''}>${text}</option>`).join('')}</select>
      ${esaUI.area?'<button class="sm" data-list="all">Hapus filter '+area[2]+'</button>':''}
      <b>${list.length} atlet</b>${S.mode==='lokal'&&S.role==='admin'?'<button class="pri" data-esa="add">+ Tambah atlet</button>':''}</div>
     <div class="pgrid">${list.map(r=>`<a class="pcard" href="#" data-a360="${esc(r.p.uid)}">${avatar(r.p,58)}
       <b>${esc(r.p.name)}</b><small>${esc(r.k?.name||'Tanpa UKM')}</small>
-      <span class="pchips">${esaAreas.map(([x,k])=>lvChip(r[x].lv,`${SEC[k][0]} ${r[x].lv||'–'}`)).join('')}</span>
+      <progress value="${r.ob.done}" max="5" aria-label="Kelengkapan profil"></progress>
       <small>Profil · ${r.ob.done}/5 langkah</small></a>`).join('')}</div>
       ${list.length?'':'<div class="card empty">Tidak ada atlet yang sesuai. <button data-list="all">Atur ulang pencarian</button></div>'}`;
 }

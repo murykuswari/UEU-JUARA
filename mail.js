@@ -46,7 +46,7 @@ function staffMail(p){return asRole(p.role,()=>{const c=caseload(p),ids=athletes
  const html=mwrap('Ringkasan pendampingan · '+ROLES[p.role],`<p>Halo ${esc(p.name||'')}, Anda mendampingi <b>${c.n} atlet</b> dari <b>${c.ids.length} UKM</b>: ${esc(c.per.map(([id,n])=>clubName(id)+' ('+n+')').join(', ')||'–')}.</p>
  <p><b>Perlu perhatian (Level 3–4): ${hi.length}</b></p>${hi.length?`<ul style="padding-left:18px">${hi.slice(0,25).map(r=>`<li>${esc(r.p.name)} · ${esc(clubName(r.p.ukm))} ${mchip(lvOf(r))} ${esc(x?r[x].txt:'')}</li>`).join('')}</ul>`:'<p>Tidak ada.</p>'}
  <p><b>Belum dinilai:</b> ${un.length} atlet${un.length?' ('+esc(un.slice(0,15).map(r=>r.p.name).join(', '))+(un.length>15?', …':'')+')':''}.</p>
- ${p.role==='pelatih'?`<p><b>Program latihan minggu ini:</b> ${c.ids.map(id=>esc(clubName(id))+': '+((curProg(id)||{}).mulai===weekStart()?'sudah diisi':'<b>belum diisi</b>')).join(' · ')}</p>`:''}`);
+ ${p.role==='pelatih'?`<p><b>Program latihan minggu ini:</b> ${c.ids.map(id=>esc(clubName(id))+': '+(curProg(id)?.sesi.length?'terjadwal':weekNote(curProg(id),id))).join(' · ')}</p>`:''}`);
  return {subj:`Ringkasan pendampingan ${APP.name} – ${c.n} atlet`,html,text:`Anda mendampingi ${c.n} atlet; ${hi.length} perlu perhatian.`}})}
 function adminMail(snapshot){return asRole('admin',()=>{const D=snapshot?.ukm?snapshot:execData();const html=mwrap('Ringkasan eksekutif '+APP.name,`<p>${esc(D.lead)}</p><ul style="padding-left:18px">${D.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h3 style="font-size:16px;margin:16px 0 6px">Per UKM</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">UKM</th><th>Atlet</th><th>Profil lengkap</th><th>Level 3–4</th></tr>${D.ukm.map(u=>`<tr><td style="border-top:1px solid #dde3ec;padding:6px">${esc(u.name)}</td><td align="center" style="border-top:1px solid #dde3ec">${u.n}</td><td align="center" style="border-top:1px solid #dde3ec">${u.full}</td><td align="center" style="border-top:1px solid #dde3ec">${u.hi}</td></tr>`).join('')}</table>`);return {subj:`Ringkasan eksekutif ${APP.name} – ${fmtD(today())}`,html,text:D.lead+'\n'+D.points.join('\n')}})}
 function mailTargets(){const o=S.mail.opt,T=[];
@@ -77,7 +77,96 @@ function rSurel(v){const M=S.mail,T=mailTargets(),L=[...S.MAIL.values()].sort((a
 /* ---------- kartu profil (media sosial) ---------- */
 function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function wrapTxt(c,t,x,y,w,lh,max){const words=String(t||'').split(/\s+/);let line='',n=0;for(const wd of words){const tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){c.fillText(line,x,y);y+=lh;line=wd;if(++n>=max-1){line=words.slice(words.indexOf(wd)).join(' ');while(c.measureText(line+'…').width>w&&line.length)line=line.slice(0,-1);c.fillText(line+(line.length<words.join(' ').length?'…':''),x,y);return y+lh}}else line=tt}if(line)c.fillText(line,x,y);return y+lh}
-async function drawCard(id){const p=pr(id),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+// Measure every line before sizing the PNG, including long words and explicit breaks.
+function cardLines(c,text,width){
+ const lines=[];
+ for(const paragraph of String(text).split(/\r?\n/)){
+   let line='';
+   for(const word of paragraph.trim().split(/\s+/)){
+     if(line&&c.measureText(line+' '+word).width>width){lines.push(line);line=''}
+     if(line)line+=' ';
+     for(const char of word){
+       if(c.measureText(line+char).width>width){lines.push(line);line=''}
+       line+=char;
+     }
+   }
+   lines.push(line);
+ }
+ return lines;
+}
+async function staffCard(p){
+ const cv=document.createElement('canvas'),c=cv.getContext('2d'),W=1080;
+ const font=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", sans-serif`;
+ const [photo,logo]=await Promise.all([loadImg(photoUrl(p)),loadImg(S.SET.logo?blobUrl(S.SET.logo):'logo-ueu.png')]);
+ await Promise.all([500,700,800].map(w=>document.fonts.load(font(w,32)))).catch(()=>{});
+ const info=staffCardInfo(p),navy='#0a2d60',orange='#ffa227';
+ const layout=(text,w,s,width)=>{
+   const face=font(w,s);c.font=face;
+   const lines=cardLines(c,text,width),leading=Math.ceil(s*1.4);
+   return {lines,face,leading,h:lines.length*leading};
+ };
+ const name=layout(p.name||ROLES[p.role],800,54,580);
+ const title=p.gelar?layout(p.gelar,500,30,580):null;
+ const intro=76+name.h+(title?.h||0);
+ const top=208+Math.max(322,intro)+62;
+ const sections=[
+   ['UKM dampingan',info.coverage],['Lisensi',p.lisensi],['Keahlian',p.keahlian],['Tentang saya',p.bio]
+ ].filter(([,value])=>value?.trim()).map(([label,value])=>[label,layout(value,500,31,948)]);
+ const H=top+164+sections.reduce((h,[,block])=>h+block.h+92,0)+124;
+ if(H>16000)throw Error('Teks terlalu panjang untuk satu PNG. Ringkas profil dan coba lagi.');
+ cv.width=W;cv.height=H;
+ function textAt(text,x,y,face,color){
+   c.fillStyle=color;c.font=face;c.textBaseline='top';c.fillText(text,x,y);
+ }
+ function paint(block,x,y,color){
+   block.lines.forEach((line,i)=>textAt(line,x,y+block.leading*i,block.face,color));
+ }
+ c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ const bg=c.createLinearGradient(0,0,W,top);bg.addColorStop(0,navy);bg.addColorStop(1,'#11519a');
+ c.fillStyle=bg;c.fillRect(0,0,W,top);
+ c.fillStyle=orange;c.fillRect(0,0,W,14);
+ if(logo){
+   const ratio=Math.min(306/logo.width,84/logo.height);
+   c.fillStyle='#fff';c.beginPath();c.roundRect(64,52,logo.width*ratio+32,116,16);c.fill();
+   c.drawImage(logo,80,110-logo.height*ratio/2,logo.width*ratio,logo.height*ratio);
+ }
+ textAt('ESA',750,86,font(800,48),'#fff');
+ textAt('JUARA',855,86,font(800,48),orange);
+ const cy=208+(top-270)/2;
+ function circle(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill()}
+ c.save();circle(225,cy,161,orange);circle(225,cy,150,'#e8eff9');c.clip();
+ if(photo){
+   const scale=300/Math.min(photo.width,photo.height);
+   c.drawImage(photo,225-photo.width*scale/2,cy-photo.height*scale/2,photo.width*scale,photo.height*scale);
+ }else{
+   circle(225,cy-41,55,'#8ca5c7');circle(225,cy+145,111,'#8ca5c7');
+ }
+ c.restore();
+ const y=cy-intro/2;
+ textAt(ROLES[p.role].toUpperCase(),436,y,font(800,27),orange);
+ paint(name,436,y+56,'white');
+ if(title)paint(title,436,y+76+name.h,'#e6eeff');
+ c.fillStyle='#edf4ff';c.fillRect(0,top,W,146);
+ [[info.athletes,'Atlet didampingi'],[info.clubs,'UKM']].forEach(([n,label],i)=>{
+   const x=66+i*524;
+   textAt(String(n),x,top+42,font(800,56),navy);
+   textAt(label,x+c.measureText(String(n)).width+22,top+58,font(700,29),'#315884');
+ });
+ let cursor=top+198;
+ for(const [label,block] of sections){
+   textAt(label.toUpperCase(),66,cursor,font(800,24),'#1360a6');
+   paint(block,66,cursor+44,navy);cursor+=block.h+92;
+ }
+ c.fillStyle=navy;c.fillRect(0,H-108,W,108);
+ c.fillStyle=orange;c.fillRect(0,H-108,18,108);
+ textAt(info.instagram||APP.org,66,H-70,font(700,27),'white');
+ c.textAlign='right';textAt('#AtletUnggul',W-66,H-70,font(800,27),orange);
+ return cv;
+}
+async function drawCard(id){
+ const p=S.edit?.id===id&&S.edit.p?S.edit.p:pr(id);
+ if(isStaffP(p))return staffCard(p);
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  try{await document.fonts.load('800 60px "Plus Jakarta Sans"')}catch(e){}const F=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`;
  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b2a5b');g.addColorStop(1,'#123f86');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.fillStyle='rgba(255,255,255,.05)';c.beginPath();c.arc(W-80,160,360,0,7);c.fill();c.beginPath();c.arc(60,H-120,260,0,7);c.fill();
@@ -95,7 +184,9 @@ async function drawCard(id){const p=pr(id),W=1080,H=1350,cv=document.createEleme
  else{const cl=caseload(p);c.fillText(`Mendampingi ${cl.n} atlet · ${p.allUkm?'semua UKM':cl.ids.length+' UKM'}`,cx,1000);c.font=F(500,28);c.fillStyle='rgba(255,255,255,.75)';wrapTxt(c,p.allUkm?'':cl.ids.map(clubName).join(' · '),cx,1050,W-160,36,2);if(p.bio){c.fillStyle='#fff';wrapTxt(c,p.bio,cx,1140,W-180,38,2)}}
  c.textAlign='left';c.font=F(600,26);c.fillStyle='rgba(255,255,255,.7)';c.fillText(p.ig?'@'+p.ig.replace(/^@/,''):'',80,H-60);c.textAlign='right';c.fillText('#AtletUnggul · Universitas Esa Unggul',W-80,H-60);
  return cv}
-async function downloadCard(id){toast('Membuat kartu profil…');const cv=await drawCard(id);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='kartu-'+String(pr(id).name||'profil').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+async function downloadCard(id){toast('Membuat kartu profil…');let cv;
+ try{cv=await drawCard(id)}catch(error){toast(error.message);return}
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='kartu-'+String(pr(id).name||'profil').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
  if(dl){try{await dl.save({filename:name,data:blob});toast('Kartu profil diunduh');return}catch(e){}}
  if(blob){esaDownload(blob,name);toast('Unduhan kartu dimulai');return}const url=cv.toDataURL();const box=$('cardBox');if(box){box.hidden=false;box.innerHTML=`<div class="cbx"><img src="${url}" alt="Kartu profil ${esc(pr(id).name||'')}"><p class="hint">Unduhan tidak tersedia di tampilan ini. Tekan lama/klik kanan gambar lalu simpan.</p><button class="ghost" id="cardClose">Tutup</button></div>`}}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;

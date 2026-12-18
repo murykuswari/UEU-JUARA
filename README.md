@@ -1,4 +1,12 @@
-# ESA JUARA – Pendaftaran dan pengelolaan akses
+# ESA JUARA – Pemantauan atlet dan program UKM
+
+## Pembaruan dasbor
+
+- **Rekap per UKM** menampilkan latihan Senin–Minggu. Pilih jumlah sesi untuk membuka jam, jenis dan lokasi. Tanggal kompetisi ditampilkan terpisah. Admin dan pelatih UKM dapat memilih **Isi jadwal / alasan**. Jika tidak ada latihan, pilih **Tidak ada sesi latihan** dan tulis alasan yang dapat dibaca anggota UKM. Untuk menambah sesi pada minggu yang sama, ubah program yang ada.
+- **Atlet** menampilkan direktori ringkas. Pilih nama untuk melihat ringkasan, lalu pilih tab yang tersedia sesuai peran. Ganti nama di bagian atas untuk meninjau atlet lain. Tombol kembali mempertahankan posisi daftar. Di **Gizi**, pilih **Input nutrisionis** untuk membuka formulir ADIME atau pilih fitur lain dari menu **Gizi per atlet**.
+- **Kartu pendamping** memakai foto dan data profil. Di **Profil saya**, unggah foto, atur komposisi, lengkapi gelar, lisensi pelatih, keahlian dan deskripsi, lalu simpan. Pilih **Tampilkan** jika Instagram boleh dicantumkan pada profil dan PNG. Kartu memakai siluet jika foto belum tersedia. Total atlet aktif dan UKM berasal dari penugasan akun. Nama UKM di luar cakupan pembaca disembunyikan. **Pendamping** menyediakan tombol unduh kartu masing-masing.
+- **Uji coba dengan data contoh** dapat dilakukan melalui pilihan **Lihat sebagai → Pelatih** di demo lokal. Pilih nama pelatih di baris pratinjau, lalu buka **Profil saya**. Data contoh bersifat fiktif. Gunakan foto uji yang diizinkan.
+
 
 ## Dua cara mencoba
 - **Demo lokal**. Buka index.html atau ESA-JUARA.html di peramban modern. Pendaftaran demo disimpan di localStorage per alamat peramban. Gunakan identitas fiktif. Siapa pun dengan akses ke peramban tersebut dapat membuka demo admin. Mode ini tidak memiliki batas keamanan antarperan.

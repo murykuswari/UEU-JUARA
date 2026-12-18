@@ -7,7 +7,7 @@ function execData(){const ids=scopeAth(),R=ids.map(a360),K=esaClubs(),st=esaStaf
  const n=R.length,full=R.filter(r=>!r.ob.left.length).length,ver=ids.filter(id=>verifiedEmail(id)).length,cnt=x=>[1,2,3,4].map(l=>R.filter(r=>r[x].lv===l).length),hi=R.filter(r=>r.lv>=3);
  const G=cnt('G'),M=cnt('M'),C=cnt('C'),pc=(a,b)=>b?f1(a/b*100,0)+'%':'0%';
  const lead=`${APP.name} memantau ${n} atlet dari ${K.length} UKM olahraga ${APP.org}, didampingi ${st.length} tenaga pendamping (${['pelatih','gizi','psikolog','fisio'].map(r=>st.filter(p=>p.role===r).length+' '+ROLES[r].toLowerCase()).join(', ')}). ${pc(full,n)} atlet sudah melengkapi seluruh langkah profil dan ${hi.length} atlet (${pc(hi.length,n)}) perlu perhatian di salah satu area.`;
- const points=[`Gizi (ADIME): ${R.filter(r=>r.G.lv).length} atlet sudah dinilai; Level 3–4: ${G[2]+G[3]} atlet.`,`Mental: ${R.filter(r=>r.M.lv).length} atlet sudah mengisi; Level 3–4: ${M[2]+M[3]} atlet${R.some(r=>mtStatus(r.p.uid,false).flag)?'; ada atlet dengan butir 9 PHQ-9 positif yang perlu kontak psikolog segera':''}.`,`Risiko cedera: ${R.filter(r=>r.C.lv).length} atlet sudah dinilai; tidak siap/latihan dimodifikasi: ${C[2]+C[3]} atlet.`,`Program latihan minggu ini sudah diisi pelatih untuk ${K.filter(k=>(curProg(k.id)||{}).mulai===weekStart()).length} dari ${K.length} UKM.`,`Email terverifikasi OTP: ${ver} dari ${n} atlet (${pc(ver,n)}).`];
+ const points=[`Gizi (ADIME): ${R.filter(r=>r.G.lv).length} atlet sudah dinilai; Level 3–4: ${G[2]+G[3]} atlet.`,`Mental: ${R.filter(r=>r.M.lv).length} atlet sudah mengisi; Level 3–4: ${M[2]+M[3]} atlet${R.some(r=>mtStatus(r.p.uid,false).flag)?'; ada atlet dengan butir 9 PHQ-9 positif yang perlu kontak psikolog segera':''}.`,`Risiko cedera: ${R.filter(r=>r.C.lv).length} atlet sudah dinilai; tidak siap/latihan dimodifikasi: ${C[2]+C[3]} atlet.`,`Sesi latihan minggu ini terjadwal untuk ${K.filter(k=>curProg(k.id)?.sesi.length).length} dari ${K.length} UKM.`,`Email terverifikasi OTP: ${ver} dari ${n} atlet (${pc(ver,n)}).`];
  const ukm=K.map(k=>{const rs=R.filter(r=>r.p.ukm===k.id);return {name:k.name,n:rs.length,full:rs.filter(r=>!r.ob.left.length).length,hi:rs.filter(r=>r.lv>=3).length}});
  return {n,K,st,R,G,M,C,hi,lead,points,ukm,full,ver}}
 function rExec(v){const D=execData();const dist=(a,t)=>`<div class="card"><h3>${t}</h3>${distBar([...a.flatMap((x,i)=>Array(x).fill(i+1)),...Array(Math.max(0,D.n-a.reduce((s,x)=>s+x,0))).fill(0)])}</div>`;
@@ -27,6 +27,43 @@ async function shrink(file,max=640,asJpeg=false){const url=URL.createObjectURL(f
 async function uploadImg(file){const s=await shrink(file);if(S.mode==='lokal'||!assetsNS)return s.data;const r=await assetsNS.upload(s.blob);return r.id}
 
 /* ---------- peristiwa tampilan ---------- */
+function editWeek(){
+ const plan=progsOf(S.latUkm).find(l=>l.mulai===weekStart());
+ startWeekEdit(plan?clone(plan):newLat(S.latUkm));
+}
+function startWeekEdit(plan){
+ S.latEdit={...plan,off:!plan.sesi.length};
+ render();window.scrollTo({top:0});
+}
+async function commitWeek(){
+ const l=clone(S.latEdit);
+ if(!$('lt-mulai').value||!l.mulai)return toast('Pilih tanggal awal minggu.');
+ l.mulai=weekStart(l.mulai);
+ if(progsOf(l.ukm).some(p=>p.id!==l.id&&p.mulai===l.mulai))
+   return toast('Sudah ada program pada minggu ini. Ubah program yang ada.');
+ if(l.off){
+   if(!l.alasan?.trim())return toast('Isi alasan tidak ada sesi latihan.');
+   l.sesi=[];
+ }else{
+   delete l.alasan;
+   if(!l.sesi.length)return toast('Tambah sesi atau pilih Tidak ada sesi latihan.');
+   for(const [i,s] of l.sesi.entries()){
+     if(!s.tgl||s.tgl<l.mulai||s.tgl>addDays(l.mulai,6)||!s.jam)
+       return toast(`Sesi ${i+1} perlu jam dan tanggal antara ${fmtS(l.mulai)} dan ${fmtS(addDays(l.mulai,6))}.`);
+     s.dur=num(s.dur)??'';s.rpe=num(s.rpe)??'';
+   }
+ }
+ delete l.off;
+ const previous=S.L.get(l.id);
+ const form=S.latEdit;
+ try{await saveLat(l)}catch(e){
+   if(previous)S.L.set(l.id,previous);else S.L.delete(l.id);
+   toast(e.message||'Program gagal disimpan.');return;
+ }
+ if(form!==S.latEdit)return;
+ S.latEdit=null;render();window.scrollTo({top:0});
+ toast(S.localError?'Perubahan hanya tersimpan di tab ini.':'Program latihan '+clubName(l.ukm)+' disimpan');
+}
 function athIdFromProfile(){return S.edit&&S.edit.id}
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.a360){e.preventDefault();if(S.role==='atlet'){if(d.a360===meId())go('beranda');else downloadCard(d.a360);return}S.cur=d.a360;go('a360');return}
@@ -36,16 +73,20 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
  if(d.stepk){if(d.stepk==='gizi')S.form='awal';
  if(d.stepk==='cedera')S.cdTab=['h','o','w'].find(k=>!cdItems(meId()).some(i=>i.t===k))||'h';
  go(d.to);return}
- if(d.latukm){S.latUkm=d.latukm;go('latihan');return}
- if(d.latedit){S.latEdit=clone(S.L.get(d.latedit));render();return}
- if(d.latcopy){const l=clone(S.L.get(d.latcopy));const sh=dayDiff(l.mulai,weekStart());l.id='l'+uid();l.mulai=weekStart();l.sesi.forEach(s=>{s.id=uid();if(s.tgl)s.tgl=addDays(s.tgl,sh)});l.by=S.uid||'lokal';l.byName=pr(meId()).name||S.meName||ROLES[S.role];S.latEdit=l;render();return}
+ if(d.week&&canEditUkm(d.week)){S.latUkm=d.week;go('latihan');editWeek();return}
+ if(d.latukm&&scopeIds().includes(d.latukm)){
+   if(S.club&&S.club!==d.latukm)S.club=d.latukm;
+   S.latUkm=d.latukm;go('latihan');return
+ }
+ if(d.latedit){startWeekEdit(clone(S.L.get(d.latedit)));return}
+ if(d.latcopy){const l=clone(S.L.get(d.latcopy));const sh=dayDiff(l.mulai,weekStart());l.id='l'+uid();l.mulai=weekStart();l.sesi.forEach(s=>{s.id=uid();if(s.tgl)s.tgl=addDays(s.tgl,sh)});l.by=S.uid||'lokal';l.byName=pr(meId()).name||S.meName||ROLES[S.role];startWeekEdit(l);return}
  if(d.latdel){if(d.arm){S.L.delete(d.latdel);del('latihan/'+d.latdel);render()}else{d.arm=1;t.textContent='Yakin hapus?';setTimeout(()=>{if(t.isConnected){t.textContent='Hapus';delete t.dataset.arm}},3500)}return}
  if(d.lsdel!=null&&S.latEdit){S.latEdit.sesi.splice(+d.lsdel,1);render();return}
  switch(t.id){
-  case 'latNew':S.latEdit=newLat(S.latUkm);render();break;
+  case 'latNew':editWeek();break;
   case 'lsAdd':{const l=S.latEdit;const last=l.sesi.at(-1);l.sesi.push({id:uid(),tgl:last?addDays(last.tgl,1):l.mulai,jam:last?last.jam:'16:00',dur:90,rpe:6,jenis:'Teknik',isi:'',lok:last?last.lok:''});render();break}
   case 'latCancel':S.latEdit=null;render();break;
-  case 'latSave':{const l=S.latEdit;if(!l.sesi.length){toast('Tambahkan minimal satu sesi');break}l.mulai=weekStart(l.mulai);l.sesi.forEach(s=>{s.dur=num(s.dur)??'';s.rpe=num(s.rpe)??''});S.latEdit=null;saveLat(l);toast('Program latihan '+clubName(l.ukm)+' disimpan');render();break}
+  case 'latSave':t.disabled=true;try{await commitWeek()}finally{t.disabled=false}break;
   case 'nuAdd':{const nm=tx($('nuName').value);if(!nm){toast('Isi nama UKM');break}const k={id:'u'+uid(),name:/^ukm/i.test(nm)?nm:'UKM '+nm,cabor:tx($('nuCab').value),desc:'',logo:'',createdAt:Date.now()};saveUkm(k);toast(k.name+' dibuat');render();break}
   case 'ukBack':S.ukmOpen=null;S.edit=null;render();break;
   case 'ukEdit':S.edit={ukm:S.ukmOpen,d:clone(S.K.get(S.ukmOpen))};render();break;
@@ -61,6 +102,9 @@ async function saveMyProfile(){const ed=S.edit;if(!ed||!ed.p)return;const p=ed.p
  p.name=tx(p.name);if(!p.name){toast('Isi nama lengkap');return}
  if(isA){if(!p.ukm){toast('Pilih UKM');return}if(!p.sex){toast('Pilih jenis kelamin');return}p.role='atlet'}
  else if(S.real==='admin'&&id===S.uid){p.role='admin';p.approved=true}else if(!enrolledRoles.includes(p.role)){toast('Pilih peran Anda');return}
+ if(isStaffP(p)&&p.igPublik==='ya'&&!/^@?[a-z0-9._]{1,30}$/i.test((p.ig||'').trim())){
+   toast('Isi nama pengguna Instagram yang valid atau pilih Sembunyikan.');return
+ }
  if(k.email&&!EMAIL_RE.test(k.email)){toast('Format email belum benar');return}
  if(!isA&&p.approved==null)p.approved=S.real==='admin';
  const first=!pr(id).uid;p.uid=id;p.createdAt=p.createdAt||Date.now();
@@ -76,14 +120,24 @@ async function saveMyProfile(){const ed=S.edit;if(!ed||!ed.p)return;const p=ed.p
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
  if(d.pp&&S.edit&&S.edit.p){if(el.type!=='checkbox')S.edit.p[d.pp]=el.value;return}
  if(d.pk&&S.edit&&S.edit.k){S.edit.k[d.pk]=el.value.trim();return}
- if(d.lt&&S.latEdit){S.latEdit[d.lt]=el.value;return}
+ if(d.lt&&S.latEdit&&d.lt!=='mulai'){S.latEdit[d.lt]=el.value;return}
  if(d.ls&&S.latEdit){const [i,f]=d.ls.split('|');S.latEdit.sesi[+i][f]=el.value;return}
  if(el.id==='dirQ'){S.dirQ=el.value;clearTimeout(tR);tR=setTimeout(()=>{render();const n=$('dirQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)}});
 document.addEventListener('change',async e=>{const el=e.target,d=el.dataset;
  if(d.pp&&S.edit&&S.edit.p){S.edit.p[d.pp]=el.type==='checkbox'?el.checked:el.value;if(d.pp==='role'||d.pp==='ukm'||d.pp==='allUkm'){const k=S.K.get(S.edit.p.ukm);if(d.pp==='ukm'&&k&&!S.edit.p.cabor)S.edit.p.cabor=k.cabor||''}return}
  if(d.pul2&&S.edit&&S.edit.p){const s=new Set(S.edit.p.ukmList||[]);el.checked?s.add(d.pul2):s.delete(d.pul2);S.edit.p.ukmList=[...s];return}
- if(d.lt&&S.latEdit){S.latEdit[d.lt]=el.value;return}
+ if(d.lt&&S.latEdit){
+   const l=S.latEdit;
+   if(d.lt==='mulai'){
+     if(!el.value)return;
+     const start=weekStart(el.value),shift=dayDiff(l.mulai,start);
+     for(const session of l.sesi)if(session.tgl)session.tgl=addDays(session.tgl,shift);
+     l.mulai=start;render();
+   }else l[d.lt]=el.value;
+   return
+ }
  if(d.ls&&S.latEdit){const [i,f]=d.ls.split('|');S.latEdit.sesi[+i][f]=el.value;return}
+ if(el.id==='weekMode'&&S.latEdit){S.latEdit.off=el.value==='off';render();return}
  if(el.id==='latU'){S.latUkm=el.value;render();return}
  if(el.id==='asStaff'){S.asStaff[S.role]=el.value;esaClearForms();S.club='';S.cur=null;S.edit=null;render();return}
  if(el.id==='asAth'){S.asAth=el.value;esaClearForms();render();return}
@@ -133,7 +187,7 @@ function loadSamples(force){let seed=2026;const rnd=()=>(seed=seed*16807%2147483
   ['contoh-s2','psikolog','Yudha Prakoso','M.Psi., Psikolog (pendaftar baru)',['u-tkd']]];
  const BIO={pelatih:'Melatih atlet mahasiswa dengan program bertahap berbasis data beban dan pemulihan.',gizi:'Mendampingi gizi atlet dengan Proses Asuhan Gizi Terstandar (ADIME).',psikolog:'Psikolog olahraga: kesiapan mental, regulasi emosi dan kesejahteraan atlet.',fisio:'Fisioterapi olahraga: skrining, pencegahan cedera dan kembali bertanding.'};
  const KEA={pelatih:'Periodisasi, teknik, taktik',gizi:'Gizi olahraga, komposisi tubuh, REDs',psikolog:'Mental skills, kecemasan bertanding',fisio:'Rehabilitasi ACL, manajemen beban'};
- STF.forEach(([id,role,name,gelar,uk],i)=>{S.PR.set(id,{uid:id,role,name,gelar,ukmList:uk||[],allUkm:!uk,approved:id!=='contoh-s2',bio:BIO[role],keahlian:KEA[role],ig:name.split(' ')[0].toLowerCase()+'.ueu',sample:true});S.KT.set(id,{email:name.toLowerCase().replace(/[^a-z]+/g,'.')+'@contoh.ac.id',hp:'0811-'+String(5000+i*11)});if(id!=='contoh-s2')S.V.set(id,{state:'valid',email:S.KT.get(id).email,at:Date.now()})});
+ STF.forEach(([id,role,name,gelar,uk],i)=>{S.PR.set(id,{uid:id,role,name,gelar,ukmList:uk||[],allUkm:!uk,approved:id!=='contoh-s2',bio:BIO[role],keahlian:KEA[role],sample:true});S.KT.set(id,{email:name.toLowerCase().replace(/[^a-z]+/g,'.')+'@contoh.ac.id',hp:'0811-'+String(5000+i*11)});if(id!=='contoh-s2')S.V.set(id,{state:'valid',email:S.KT.get(id).email,at:Date.now()})});
  const JEN=[['Teknik','Drill teknik dasar dan variasi gerak'],['Fisik – kekuatan','Sirkuit kekuatan tubuh bawah dan core'],['Taktik','Pola permainan dan simulasi situasi'],['Fisik – ketahanan','Interval aerobik 6 × 4 menit'],['Kelincahan','Ladder drill dan change of direction'],['Pemulihan','Mobilitas, peregangan, pendinginan'],['Uji coba / tanding','Sparing internal 2 × 25 menit']];
  const FASEW=['Persiapan umum','Persiapan umum','Persiapan khusus','Persiapan khusus'];
  U.forEach(([uk,nm],ui)=>{const coach=STF.find(x=>x[1]==='pelatih'&&x[4][0]===uk);[0,-7,-14,-21].forEach((off,j)=>{if(ui===6&&j===0)return;const ms=addDays(ws,off),id='lat-'+uk+'-'+j;const n=j===0&&ui%2?4:3;

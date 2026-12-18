@@ -304,7 +304,10 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.sr){if(el.dataset.sr[0]==='a'&&el.tagName!=='SELECT')refreshSup();return}
  if(el.dataset.pst){const a=cur(),key=el.dataset.pst,r=allRecs(a).find(x=>x.key===key);a.prog=a.prog||{};const p=a.prog[key]||{};a.prog[key]={...p,st:el.value,by:S.meName||ROLES[S.role],at:Date.now(),...(r&&['disetujui','berjalan'].includes(el.value)?{snap:{t:r.t,det:r.det,pj:r.pj,dur:r.dur,ind:r.ind,area:r.area,pri:r.pri,med:r.med}}:{})};saveRec(a);toast('Status: '+PST.find(x=>x[0]===el.value)[1]);render();return}
- if(el.id==='pick'){S.cur=el.value;S.draft=null;render();return}
+ if(el.id==='pick'){
+  S.cur=el.value;S.draft=null;S.mtRes=null;S.cdDirty=false;S.cpDraft=null;
+  render();window.scrollTo({top:0});return
+ }
  if(el.id==='clubSel'){S.club=el.value;esaClearForms();S.cur=null;S.sport='';S.kat='';S.ib.a='';render();return}
  if(el.id==='roleSel'){S.role=el.value;esaClearForms();S.view='';S.club='';S.cur=null;S.draft=null;S.coach=el.value==='pelatih';render();window.scrollTo({top:0});return}
  if(el.id==='ck-d'){const items=sortCk(S.C.get(athId()));const ex=items.find(i=>i.d===el.value);S.draft=ex?clone(ex):Object.assign(S.draft,{d:el.value,id:uid()});render();return}
