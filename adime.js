@@ -183,7 +183,7 @@ function trend(rows,hl){
   [0,14,28,41].forEach(d=>{g+=`<text x="${X(d)}" y="${H-6}" text-anchor="${d===0?'start':d===41?'end':'middle'}">${fmtS(addDays(t0,d))}</text>`});
   const lab=[];let lines='';ser.forEach(x=>{const dim=hl&&x.r.a.id!==hl;const c=dim?'var(--mut)':x.col;lines+=`<polyline fill="none" stroke="${c}" stroke-width="${hl&&!dim?3:2}" opacity="${dim?.25:1}" stroke-linejoin="round" points="${x.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;const lp=x.pts.at(-1);if(!dim)lab.push({y:Y(lp[1]),x:X(lp[0]),t:String(x.r.a.name).replace(' (contoh)',''),v:lp[1],c})});
   lab.sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<14)lab[i].y=lab[i-1].y+14;
-  const labs=narrow?'':lab.map(l=>`<circle cx="${l.x}" cy="${Y(l.v)}" r="3" fill="${l.c}"/><text x="${W-m.r+8}" y="${l.y+4}" style="fill:${l.c};font-weight:600">${esc(l.t)} ${f1(l.v,BD.trend==='wt'?1:0)}${BD.trend==='wt'?'%':''}</text>`).join('');
+  const labs=narrow?'':lab.map(l=>`<circle cx="${l.x}" cy="${Y(l.v)}" r="3" fill="${l.c}"/><text x="${W-m.r+8}" y="${l.y+4}" style="fill:var(--ink);font-weight:600">${esc(l.t)} ${f1(l.v,BD.trend==='wt'?1:0)}${BD.trend==='wt'?'%':''}</text>`).join('');
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g+lines+labs};
  draw();if(trend.ro)trend.ro.disconnect();trend.ro=new ResizeObserver(draw);trend.ro.observe(box);
  if(box.clientWidth<560){const lg=document.createElement('div');lg.className='legend2';lg.innerHTML=ser.filter(x=>!hl||x.r.a.id===hl).map(x=>`<span><i style="background:${x.col}"></i>${esc(String(x.r.a.name).replace(' (contoh)',''))}</span>`).join('');box.after(lg)}

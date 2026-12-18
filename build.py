@@ -28,3 +28,7 @@ with ZipFile(target/'ESA-JUARA-Sumber.zip','w',ZIP_DEFLATED) as archive:
     for f in sorted(root.iterdir()):
         if f.is_file() and f.suffix in {'.js','.css','.html','.png','.woff2','.webp','.txt','.md','.py'}:
             archive.write(f,'ESA-JUARA/'+f.name)
+
+    for f in sorted((root / 'tests').glob('contrast.*')):
+        if f.suffix in {'.js','.py'}:
+            archive.write(f,'ESA-JUARA/tests/'+f.name)

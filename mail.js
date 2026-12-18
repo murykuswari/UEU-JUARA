@@ -30,7 +30,7 @@ async function otpPump(){if(!S.owner||S.mode==='lokal'||S.SET.otpAuto===false||!
 S.OTPD=new Map();
 
 /* ---------- ringkasan eksekutif per orang ---------- */
-const LVHEX={0:'#8a96b3',1:'#18864b',2:'#b98900',3:'#d4650a',4:'#c62828'};
+const LVHEX={0:'#52637b',1:'#09643d',2:'#775400',3:'#953e00',4:'#ac1d32'};
 const asRole=(r,fn)=>{const o=S.role,oc=S.club;S.role=r;S.club='';try{return fn()}finally{S.role=o;S.club=oc}};
 const mchip=(lv,t)=>`<span style="display:inline-block;padding:2px 10px;border-radius:99px;background:${LVHEX[lv||0]};color:#fff;font-weight:700;font-size:12px">${esc(t||(lv?'Level '+lv:'Belum ada data'))}</span>`;
 const mwrap=(title,inner)=>`<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#0f1d33"><div style="background:#0b2a5b;color:#fff;padding:18px 22px;border-bottom:4px solid #f39200"><div style="font-size:12px;opacity:.8">${APP.org} · ${APP.name}</div><div style="font-size:20px;font-weight:800;margin-top:4px">${esc(title)}</div></div><div style="padding:18px 22px;font-size:14.5px;line-height:1.55">${inner}<p style="color:#5b6579;font-size:12px;margin-top:24px">Dikirim otomatis oleh ${APP.name} pada ${new Date().toLocaleString('id-ID')}. Ringkasan ini adalah gambaran pemantauan, bukan diagnosis. Balas email ini bila ada pertanyaan.</p></div></div>`;
