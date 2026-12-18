@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UEU JUARA – Jurnal Unggul Akselerasi Raga Atlet</title>
-<meta name="claude:search" content="UEU JUARA (Jurnal Unggul Akselerasi Raga Atlet), pusat profil dan pendampingan atlet UKM olahraga Universitas Esa Unggul. Menggabungkan data gizi (ADIME), mental atlet (check-in, mood, kesiapan tanding, skrining PHQ-9/GAD-7) dan risiko cedera (wellness Hooper, sRPE, OSTRC-H2, penilaian fisioterapis, kembali bertanding) menjadi profil 360 setiap atlet. Peran admin, pelatih, nutrisionis/dietisien, psikolog, fisioterapis dan atlet; profil dengan foto dan kartu media sosial yang bisa diunduh; logo dan deskripsi UKM; program latihan mingguan per UKM dari pelatih; jumlah atlet yang didampingi per UKM; verifikasi email dengan OTP dan ringkasan eksekutif ke email lewat Gmail.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>ESA JUARA – Jurnal Unggul Akselerasi Raga Atlet</title>
+<meta name="claude:search" content="ESA JUARA (Jurnal Unggul Akselerasi Raga Atlet), pusat profil dan pendampingan atlet UKM olahraga Universitas Esa Unggul. Menggabungkan data gizi (ADIME), mental atlet (check-in, mood, kesiapan tanding, skrining PHQ-9/GAD-7) dan risiko cedera (wellness Hooper, sRPE, OSTRC-H2, penilaian fisioterapis, kembali bertanding) menjadi profil 360 setiap atlet. Peran admin, pelatih, nutrisionis/dietisien, psikolog, fisioterapis dan atlet; profil dengan foto dan kartu media sosial yang bisa diunduh; logo dan deskripsi UKM; program latihan mingguan per UKM dari pelatih; jumlah atlet yang didampingi per UKM; verifikasi email dengan OTP dan ringkasan eksekutif ke email lewat Gmail.">
 <style>
 /* VOICE clinical monitoring tool for a club's sports dietitian, coach, admin and athletes
    IDEA a club physio board: every athlete graded through A-D-I-M/E, fed by athletes' own reports
@@ -331,7 +329,7 @@ td.ex{font-size:14px;line-height:1.45;min-width:260px}
 .pst{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}.p-disetujui,.p-berjalan{color:var(--l1);border-color:var(--l1)}.p-ditolak{color:var(--l4);border-color:var(--l4)}.p-selesai{color:var(--blue);border-color:var(--blue)}
 .thr{margin-top:10px;display:grid;gap:8px}.cm{background:var(--bg);border-radius:10px;padding:8px 12px}.cmh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}.cm p{margin:4px 0 0;white-space:pre-line}
 .rolepill2{font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--navy);color:#fff}.cmf textarea{width:100%}
-/* ===== UEU JUARA ===== */
+/* ===== ESA JUARA ===== */
 .brand{display:flex;gap:14px;align-items:center}
 .blogo{flex:none;display:grid;place-items:center;height:52px;min-width:52px}.blogo svg{width:48px;height:48px}.blogo img{height:50px;max-width:180px;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px}
 .ctl .me{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:3px 14px 3px 3px;min-height:44px;text-align:left}
@@ -498,15 +496,33 @@ button.sm{padding:5px 10px;font-size:.78rem;white-space:nowrap}
 @media(max-width:1020px){.hdr .top{flex-wrap:wrap}.ctl{width:100%;justify-content:flex-start;flex-wrap:wrap}.ctl .me{margin-left:auto}}
 @media(max-width:560px){.hdr .top{flex-direction:row!important;align-items:center!important}.brand{width:100%;justify-content:flex-start}.bname>span{display:none}.blogo img{height:38px;max-width:150px}.bname h1{font-size:20px}.ctl .fld{flex:1;min-width:0}.ctl .me{margin-left:0;width:100%}.ctl .me b{max-width:none}.hnav .nav button{padding:0 12px;font-size:14px}}
 </style>
+<link rel="stylesheet" href="esa.css">
+<link rel="stylesheet" href="portal.css">
 </head>
-<body>
-<header class="hdr">
-  <div class="wrap top"><a class="brand" href="#" id="brandHome" aria-label="UEU JUARA, ke beranda"><span class="blogo" id="brandLogo"></span><span class="bdiv" aria-hidden="true"></span><span class="bname"><h1>UEU <em>JUARA</em></h1><span>Jurnal Unggul Akselerasi Raga Atlet</span></span></a><div class="ctl" id="ctl"></div></div>
+<body class="atEntry">
+<div id="entry"><p>Memuat ESA JUARA…</p></div>
+<div id="syncState" role="status" hidden></div>
+<dialog id="accessDialog" aria-labelledby="accessTitle"></dialog>
+<dialog id="photoEditor" aria-labelledby="cropTitle"></dialog>
+<button id="shade" aria-label="Tutup navigasi" hidden></button>
+<aside id="rail" aria-label="Navigasi">
+  <a id="brandHome" href="#" aria-label="Universitas Esa Unggul, beranda"><span id="brandLogo"></span></a>
+  <nav id="nav" aria-label="Menu utama"></nav>
+  <div id="extra"></div>
+</aside>
+<div id="workspace">
+<header id="mast">
+  <div class="wrap">
+    <button id="menuKey" aria-controls="rail" aria-expanded="false" aria-label="Buka navigasi"></button>
+    <div class="wordmark"><strong>ESA <em>JUARA</em></strong><small>Jurnal Unggul Akselerasi Raga Atlet</small><span id="compactLogo"></span></div>
+    <div class="ctl" id="ctl"></div>
+  </div>
 </header>
-<div class="hnav"><div class="wrap"><nav class="nav" id="nav" aria-label="Menu utama"></nav></div></div>
 <nav class="subnav" id="subnav" aria-label="Sub-menu" hidden></nav>
 <main class="wrap" id="view" aria-live="polite"><div class="card empty"><p>Memuat data…</p></div></main>
-<footer class="foot wrap">UEU JUARA · Universitas Esa Unggul · Hasil pemantauan bukan diagnosis medis atau psikologis.</footer>
+<footer class="foot wrap">ESA JUARA · Universitas Esa Unggul · Hasil pemantauan bukan diagnosis medis atau psikologis.</footer>
+</div>
+<dialog id="esaDialog" aria-labelledby="dlgTitle"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="cardbox" id="cardBox" hidden></div>
 <datalist id="caborList"></datalist>
@@ -520,6 +536,11 @@ button.sm{padding:5px 10px;font-size:.78rem;white-space:nowrap}
 <script src="cedera.js"></script>
 <script src="drive.js"></script>
 <script src="mail.js"></script>
+<script src="icons.js"></script>
+<script src="esa.js"></script>
+<script src="portal.js"></script>
+<script src="photo.js"></script>
+<script src="access.js"></script>
 <script src="boot.js"></script>
 </body>
 </html>

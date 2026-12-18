@@ -1,5 +1,5 @@
 'use strict';
-/* ================= UEU JUARA · Mental atlet ================= */
+/* ================= ESA JUARA · Mental atlet ================= */
 Object.assign(S,{PSR:new Map(),mtf:null,mtDone:null,mtRes:null,mtLv:0,mtQ:''});
 const MLV=['Belum ada','Hijau','Kuning','Oranye','Merah'];
 const MTT={1:'Optimal',2:'Waspada',3:'Perlu intervensi',4:'Rujukan klinis'};

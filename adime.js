@@ -309,5 +309,5 @@ function note(a,c){const pes=(a.pes||[]).filter(p=>p.status==='aktif');
 D: ${pes.length?pes.map((p,i)=>`${i+1}) ${p.p} b.d. ${p.e} d.d. ${p.s} (Level ${p.level})`).join('\n   '):'Tidak ada diagnosis gizi saat ini'} → LEVEL D: ${c.lD??'-'}
 I: Paket I-${c.lI}. Tujuan: ${(get(a,'iv.goals')||'-').replace(/\n/g,' ')} → LEVEL I: ${c.lI}
 M/E: ${(a.me||[]).map(r=>`${r.ind} ${r.b}→${r.n||'?'} (target ${r.t})`).join('; ')||'-'}. Capaian ${c.mePct==null?'-':f1(c.mePct,0)+'%'} → LEVEL M/E: ${c.lM??'belum dinilai'}. Pantau berikutnya: ${fmtD(c.next)}. LEVEL ATLET: ${c.lv}.`}
-async function exportFile(name,data){$('io').value=data;const msg=$('ioMsg');if(dl){try{await dl.save({filename:name,data});msg.textContent=name+' disimpan. Isinya juga ada di kotak di atas.';return}catch(e){}}msg.textContent='Isi '+name+' ada di kotak di atas; tekan Salin.'}
+async function exportFile(name,data){$('io').value=data;const msg=$('ioMsg');if(dl){try{await dl.save({filename:name,data});msg.textContent=name+' disimpan. Isinya juga ada di kotak di atas.';return}catch(e){}}esaDownload(data,name);msg.textContent='Unduhan '+name+' dimulai. Anda juga bisa menyalin isi berkas.'}
 const csv=rows=>rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');

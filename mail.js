@@ -1,5 +1,5 @@
 'use strict';
-/* ================= UEU JUARA · surel (Gmail), OTP & kartu profil ================= */
+/* ================= ESA JUARA · surel (Gmail), OTP & kartu profil ================= */
 const GM='Gmail';
 S.mail={busy:false,done:0,total:0,err:'',opt:{ath:true,staff:true,admin:true}};S.OTP=new Map();S.otpDemo='';
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -48,7 +48,7 @@ function staffMail(p){return asRole(p.role,()=>{const c=caseload(p),ids=athletes
  <p><b>Belum dinilai:</b> ${un.length} atlet${un.length?' ('+esc(un.slice(0,15).map(r=>r.p.name).join(', '))+(un.length>15?', …':'')+')':''}.</p>
  ${p.role==='pelatih'?`<p><b>Program latihan minggu ini:</b> ${c.ids.map(id=>esc(clubName(id))+': '+((curProg(id)||{}).mulai===weekStart()?'sudah diisi':'<b>belum diisi</b>')).join(' · ')}</p>`:''}`);
  return {subj:`Ringkasan pendampingan ${APP.name} – ${c.n} atlet`,html,text:`Anda mendampingi ${c.n} atlet; ${hi.length} perlu perhatian.`}})}
-function adminMail(){return asRole('admin',()=>{const D=execData();const html=mwrap('Ringkasan eksekutif '+APP.name,`<p>${esc(D.lead)}</p><ul style="padding-left:18px">${D.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h3 style="font-size:16px;margin:16px 0 6px">Per UKM</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">UKM</th><th>Atlet</th><th>Profil lengkap</th><th>Level 3–4</th></tr>${D.ukm.map(u=>`<tr><td style="border-top:1px solid #dde3ec;padding:6px">${esc(u.name)}</td><td align="center" style="border-top:1px solid #dde3ec">${u.n}</td><td align="center" style="border-top:1px solid #dde3ec">${u.full}</td><td align="center" style="border-top:1px solid #dde3ec">${u.hi}</td></tr>`).join('')}</table>`);return {subj:`Ringkasan eksekutif ${APP.name} – ${fmtD(today())}`,html,text:D.lead+'\n'+D.points.join('\n')}})}
+function adminMail(snapshot){return asRole('admin',()=>{const D=snapshot?.ukm?snapshot:execData();const html=mwrap('Ringkasan eksekutif '+APP.name,`<p>${esc(D.lead)}</p><ul style="padding-left:18px">${D.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h3 style="font-size:16px;margin:16px 0 6px">Per UKM</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">UKM</th><th>Atlet</th><th>Profil lengkap</th><th>Level 3–4</th></tr>${D.ukm.map(u=>`<tr><td style="border-top:1px solid #dde3ec;padding:6px">${esc(u.name)}</td><td align="center" style="border-top:1px solid #dde3ec">${u.n}</td><td align="center" style="border-top:1px solid #dde3ec">${u.full}</td><td align="center" style="border-top:1px solid #dde3ec">${u.hi}</td></tr>`).join('')}</table>`);return {subj:`Ringkasan eksekutif ${APP.name} – ${fmtD(today())}`,html,text:D.lead+'\n'+D.points.join('\n')}})}
 function mailTargets(){const o=S.mail.opt,T=[];
  if(o.ath)athletesOf().forEach(p=>{const e=verifiedEmail(p.uid);if(e)T.push({uid:p.uid,to:e,jenis:'Ringkasan atlet',mk:()=>athMail(p.uid)})});
  if(o.staff)[...S.PR.values()].filter(p=>isStaffP(p)&&p.approved!==false).forEach(p=>{const e=verifiedEmail(p.uid);if(e)T.push({uid:p.uid,to:e,jenis:'Ringkasan '+ROLES[p.role],mk:()=>staffMail(p)})});
@@ -97,7 +97,7 @@ async function drawCard(id){const p=pr(id),W=1080,H=1350,cv=document.createEleme
  return cv}
 async function downloadCard(id){toast('Membuat kartu profil…');const cv=await drawCard(id);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='kartu-'+String(pr(id).name||'profil').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
  if(dl){try{await dl.save({filename:name,data:blob});toast('Kartu profil diunduh');return}catch(e){}}
- const url=URL.createObjectURL(blob);const box=$('cardBox');if(box){box.hidden=false;box.innerHTML=`<div class="cbx"><img src="${url}" alt="Kartu profil ${esc(pr(id).name||'')}"><p class="hint">Unduhan tidak tersedia di tampilan ini. Tekan lama/klik kanan gambar lalu simpan.</p><button class="ghost" id="cardClose">Tutup</button></div>`}}
+ if(blob){esaDownload(blob,name);toast('Unduhan kartu dimulai');return}const url=cv.toDataURL();const box=$('cardBox');if(box){box.hidden=false;box.innerHTML=`<div class="cbx"><img src="${url}" alt="Kartu profil ${esc(pr(id).name||'')}"><p class="hint">Unduhan tidak tersedia di tampilan ini. Tekan lama/klik kanan gambar lalu simpan.</p><button class="ghost" id="cardClose">Tutup</button></div>`}}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.card){e.preventDefault();downloadCard(t.dataset.card);return}
  if(t.id==='cardClose'){$('cardBox').hidden=true;return}

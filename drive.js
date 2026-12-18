@@ -1,6 +1,6 @@
 'use strict';
 /* ===== Ekspor ke Google Drive (konektor Google Drive milik penampil) ===== */
-const GD='Google Drive',GFOLDER='UEU JUARA ekspor';
+const GD='Google Drive',GFOLDER='ESA JUARA ekspor';
 S.drv={busy:false,log:[],folder:null,err:'',opt:{ring:true,ck:true,vis:true,kir:true,sup:true,prog:true,json:true}};
 let mcpNS=null;
 (async()=>{try{mcpNS=await window.claude?.use?.('mcp')}catch(e){mcpNS=null}if(S.view==='ekspor'&&!busy())render()})();
