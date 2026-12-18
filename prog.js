@@ -213,8 +213,10 @@ function rProgSaya(v){
 function rInGizi(v){
  const a=cur();if(!a){v.innerHTML='';return}
  const ch=adimeChecks(a);
- v.innerHTML=`<div class="bar">${picker()}</div>${linkStrip(a,'inGizi')}
- <div class="card"><div class="chead"><div><h3>Asesmen ADIME</h3><p class="hint">Input utama nutrisionis/dietisien. Klik langkah untuk membuka formulirnya.</p></div><span class="pct">${f1(ch.pct,0)}% lengkap</span></div><div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${STP.map(([k,n,tab])=>{const o=ch.open.filter(x=>x.step===k);return `<button class="stc ck-${ch.st[k]}" style="text-align:left;cursor:pointer" data-fix="${esc(a.id)}|${tab}"><h4>${stN(k)} · ${n}</h4><div class="top1">${o.length?o.slice(0,2).map(x=>esc(x.text)).join('<br>'):'Lengkap'}</div></button>`}).join('')}</div></div>
+ v.innerHTML=`<div class="nutritionLead"><h2>Input nutrisionis</h2>
+ <button class="textKey" data-view="program">Kesimpulan & program →</button></div>
+ <div class="card"><div class="chead"><div><h3>Asesmen ADIME</h3><p class="hint">Pilih langkah untuk mengisi atau meninjau data.</p></div><span class="pct">${f1(ch.pct,0)}% lengkap</span></div><div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${STP.map(([k,n,tab])=>{const o=ch.open.filter(x=>x.step===k);return `<button class="stc ck-${ch.st[k]}" style="text-align:left;cursor:pointer" data-fix="${esc(a.id)}|${tab}"><h4>${stN(k)} · ${n}</h4><div class="top1">${o.length?o.slice(0,2).map(x=>esc(x.text)).join('<br>'):'Lengkap'}</div></button>`}).join('')}</div></div>
+ <details class="card"><summary>Riwayat kiriman atlet dan pelatih</summary>${linkStrip(a,'inGizi')}</details>
  ${supCard(a,true)}
  <div class="card"><h3>Isi formulir lain atas nama atlet</h3><p class="hint">Hasil pengukuran di klinik atau lapangan bisa dimasukkan di sini; otomatis terhubung ke analisis.</p><div id="giziForm"></div></div>`;
  rIsi($('giziForm'),FT_ALL,true);

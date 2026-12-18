@@ -13,10 +13,14 @@ function fieldHTML([p,l,t,x]){const id=fid(p);
 function rAdime(v){
  const a=cur();if(!a){v.innerHTML='';return}
  const T=[['asesmen','A · Asesmen'],['diagnosis','D · Diagnosis'],['intervensi','I · Intervensi'],['monitoring','M/E · Monitoring']];
- v.innerHTML=`<div class="bar">${picker()}<button class="ghost" data-view="profil">Lihat profil</button><button class="ghost" id="btnDel">Hapus atlet</button></div>
+ v.innerHTML=`<div class="nutritionLead"><h2>Input nutrisionis</h2>
+ <button class="textKey" data-view="inGizi">← Semua formulir</button></div>
+ <div id="adWarn"></div>
+ <details class="card adimeProgress"><summary id="adimeSummary">Kelengkapan ADIME</summary>
+ <div class="lvbar" id="lvbar"></div><div id="adChk"></div></details>
+ <div class="tabs adimeSteps" role="tablist">${T.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>
  ${a.sample?'<p class="sample">Atlet contoh dengan data buatan.</p>':''}
- <div class="lvbar" id="lvbar"></div><div id="adWarn"></div><div class="card" id="adChk"></div>
- <div class="tabs" role="tablist">${T.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;
+ ${S.role==='admin'?'<details class="card"><summary>Kelola data gizi atlet</summary><button class="ghost" id="btnDel">Hapus data gizi atlet</button></details>':''}`;
  const tb=$('tabBody');
  if(S.tab==='asesmen'){const last=sortCk(S.C.get(a.id)).filter(i=>num(i.wt)!=null).at(-1);
   tb.innerHTML=(last?`<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>Check-in terakhir ${fmtS(last.d)}: BB <b>${f1(num(last.wt))} kg</b></span><button class="ghost" id="useCk">Pakai sebagai BB hari ini</button></div>`:'')+FORM.map(s=>`<div class="card"><h3>${esc(s.t)}</h3><p class="hint">${esc(s.h)}</p><div class="grid">${s.f.filter(f=>f[2]!=='chk').map(fieldHTML).join('')}</div>${s.f.some(f=>f[2]==='chk')?`<div class="grid" style="margin-top:8px">${s.f.filter(f=>f[2]==='chk').map(fieldHTML).join('')}</div>`:''}<div class="out" id="${s.out}"></div></div>`).join('')}
@@ -42,6 +46,7 @@ function adimeRefresh(structural){
 function stpBtn(r,k,attr){const s=r.st[k],f=r.open.filter(x=>x.step===k).map(x=>x.text);
  return `<button class="stp ck-${s}" ${attr} title="${esc(f.join(' · ')||STL[s][1])}"><span class="ic" aria-hidden="true">${STL[s][0]}</span><span>${esc(r.info[k][0])}</span><small>${esc(r.info[k][1])}</small><span class="sr">${STL[s][1]}${f.length?': '+esc(f.join('; ')):''}</span></button>`}
 function renderChk(a){const el=$('adChk');if(!el)return;const r=adimeChecks(a);
+ $('adimeSummary').textContent=`ADIME · ${f1(r.pct,0)}% lengkap${r.open.length?' · '+r.open.length+' perlu ditinjau':''}`;
  el.innerHTML=`<div class="chead"><div><h3>Cek kelengkapan ADIME</h3><p class="hint">${r.open.length?r.open.length+' hal belum selesai':'Semua langkah lengkap'} · kelengkapan ${f1(r.pct,0)}%</p></div><button class="ghost sm" data-view="cekadime">Dasbor cek ADIME</button></div>
  <div class="chk">${STP.map(([k,n,tab])=>{const s=r.st[k];return `<button class="stp ck-${s}" data-tab="${tab}" aria-pressed="${S.tab===tab}"><span class="ic" aria-hidden="true">${STL[s][0]}</span><span>${stN(k)} · ${n}</span><small>${esc(r.info[k][0])}</small><span class="sr">${STL[s][1]}</span></button>`}).join('')}</div>
  ${r.open.length?`<ul class="chkl">${r.open.map(x=>`<li><span class="ic ck-${x.sev===2?'miss':'warn'}" aria-hidden="true">${x.sev===2?'✕':'!'}</span><span class="stg">${stN(x.step)}</span>${esc(x.text)}${S.tab!==x.tab?`<button class="ghost sm" data-tab="${x.tab}">Buka</button>`:''}</li>`).join('')}</ul>`:''}`;

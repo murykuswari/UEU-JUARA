@@ -1,5 +1,6 @@
 """ESA JUARA multi-account edition. Start with python server.py."""
 from contextlib import contextmanager
+from datetime import date
 from pathlib import Path
 import getpass, hashlib, hmac, json, os, re, secrets, sqlite3, time
 from fastapi import FastAPI, HTTPException, Request, Response
@@ -230,6 +231,11 @@ def state(request:Request):
 def visible_docs(db,p):
     role=p['role']
     docs={k:json.loads(v) for k,v in db.execute("SELECT key,data FROM docs")}
+    # Card totals are calculated before redacting individual profiles and club lists.
+    counts={key.split('/',1)[1]:0 for key in docs if key.startswith('ukm/')}
+    for key,d in docs.items():
+        if key.startswith('profil/') and d.get('role')=='atlet' and d.get('approved') and d.get('ukm') in counts:
+            counts[d['ukm']]+=1
     visible={}
     for key,d in docs.items():
         kind,id=key.split('/',1)
@@ -245,7 +251,12 @@ def visible_docs(db,p):
             elif d.get('approved') and d['role'] in TEAM:
                 ids=[c for c in d.get('ukmList',[]) if assigned(p,c)]
                 if ids or d.get('allUkm'):
-                    visible[key]={**{k:d.get(k,'') for k in ('uid','role','name','photo','gelar','keahlian','allUkm')},'ukmList':ids,'approved':True}
+                    clubs=counts.keys() if d.get('allUkm') else counts.keys() & set(d.get('ukmList',[]))
+                    card={k:d.get(k,'') for k in ('uid','role','name','photo','gelar','lisensi','bio','keahlian','allUkm')}
+                    if d.get('igPublik')=='ya':
+                        card.update(ig=d.get('ig',''),igPublik='ya')
+                    visible[key]={**card,'ukmList':ids,'approved':True,
+                                  'cardTotals':{'athletes':sum(counts[c] for c in clubs),'clubs':len(clubs)}}
         elif kind=='kontak' and mine:
             visible[key]=d
         elif kind=='ukm' and assigned(p,id):
@@ -257,6 +268,23 @@ def visible_docs(db,p):
         elif permitted(p,kind) and owns(p,docs.get('profil/'+(d.get('ath','') if kind=='komen' else id),{})):
             visible[key]=d
     return visible
+
+def validate_plan(db, key, d):
+    sessions=d.get('sesi')
+    require(isinstance(sessions,list) and (sessions or field(d,'alasan')),
+            'Isi sesi latihan atau alasan tanpa sesi.',422)
+    try:
+        start=date.fromisoformat(d['mulai'])
+        valid=start.weekday()==0 and all(
+            0 <= (date.fromisoformat(s['tgl'])-start).days < 7
+            and re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',s['jam']) for s in sessions)
+    except (KeyError,ValueError,TypeError):
+        valid=False
+    require(valid,'Periksa minggu, tanggal dan jam sesi latihan.',422)
+    for (data,) in db.execute("SELECT data FROM docs WHERE key LIKE 'latihan/%' AND key<>?",(key,)):
+        other=json.loads(data)
+        require((other.get('ukm'),other.get('mulai'))!=(d['ukm'],d['mulai']),
+                'Program minggu ini sudah tersedia. Muat ulang dan ubah program yang ada.',409)
 
 def write(db,p,key,d):
     require(re.fullmatch('[a-z]+/[a-zA-Z0-9_-]{1,100}',key))
@@ -278,6 +306,7 @@ def write(db,p,key,d):
     if kind=='profil':
         require(before and mine)
         d['uid']=id
+        d.pop('cardTotals',None)
         for k in ('role','approved','ukmList','allUkm','ukm','nim','disabled'):
             if k in before:d[k]=before[k]
             else:d.pop(k,None)
@@ -285,7 +314,7 @@ def write(db,p,key,d):
             require(get(db,'ukm/'+field(d,'ukm')) and d.get('sex') in ('L','P'))
             d['cabor']=get(db,'ukm/'+d['ukm'])['cabor']
         require(field(d,'name'))
-        require(all(isinstance(v,str) or k in {'createdAt','updatedAt','approved','allUkm','ukmList'} for k,v in d.items()))
+        require(all(isinstance(v,str) or k in {'createdAt','updatedAt','approved','allUkm','ukmList','disabled'} for k,v in d.items()))
         require(not d.get('photo') or re.fullmatch(r'data:image/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+',d['photo']))
     elif kind=='kontak':
         require(mine and all(isinstance(v,str) or k=='updatedAt' for k,v in d.items()))
@@ -295,6 +324,8 @@ def write(db,p,key,d):
         d['id']=id
     elif kind=='latihan':
         require(admin or (role=='pelatih' and assigned(p,d.get('ukm')) and (not before or assigned(p,before.get('ukm')))))
+        require(get(db,'ukm/'+field(d,'ukm')))
+        validate_plan(db,key,d)
         d['id']=id
     elif kind=='pengaturan':
         require(admin and id=='umum')

@@ -308,3 +308,59 @@ progress::-webkit-progress-bar{background:#eaf0fa}
 .breakTable td,.breakTable th{text-align:center;padding:8px 3px}
 .breakTable td:first-child,.breakTable th:first-child{text-align:left}
 @media(max-width:460px){#esaDialog{padding:16px}.breakTable th{font-size:11px}.breakTable .chip{font-size:11px}}
+
+/* Training calendar, shared athlete navigation and staff profiles */
+.recap .panelHead small,.weekPlan small,.staffActions small{display:block;color:var(--mut);font-size:12px;margin-top:5px}
+.recap .ukrow{white-space:normal}
+.weekPlan{width:27%;vertical-align:middle}
+.weekPlan summary{font-size:13px;cursor:pointer;color:var(--blue);padding:6px 0}
+.weekPlan summary strong{font-weight:800}
+.weekPlan .textKey{margin-top:4px;font-size:12px;min-height:28px}
+.recap .panelHead button{flex-shrink:0}
+.subnav .wrap{flex-wrap:wrap;align-items:center;overflow:visible}
+.profileNav #pick{width:min(300px,28%);font-weight:700;color:var(--navy)}
+.profileTabs,.nutritionLead,.staffActions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.profileNav .profileTabs{margin-left:auto}
+.profileNav select,.teamNav select{width:auto;max-width:100%;font-size:13px;min-height:40px;padding-block:6px}
+.profileNav button,.teamNav button{padding:7px 11px}
+#toRoster{color:var(--blue);padding-left:0}
+#nutritionMenu{background-color:#f3f7ff;border-color:#d7e3f6;color:var(--navy);font-weight:700}
+.teamNav #nutritionMenu{margin-left:auto}
+.pcard progress{width:70%;margin-top:6px;height:6px;accent-color:var(--blue)}
+.nutritionLead{justify-content:space-between;margin-top:8px}
+.nutritionLead h2{font-size:23px}
+.bar:empty{display:none}
+.statusLine{display:grid;grid-template-columns:24px 130px 115px 1fr;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.statusLine .chip{justify-self:start}
+.statusLine .eicon{color:var(--blue)}
+.scard,.statusLine,.profileNav{overflow-wrap:anywhere}
+.scard p{white-space:pre-line}
+.scard .staffActions{margin-top:auto;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.scard .staffActions button{margin:0}
+.scard .sh .av{flex:none}
+.scard dl div{grid-template-columns:44% 1fr}
+@media(max-width:900px){
+ .profileNav .profileTabs{margin-left:0}
+ .profileNav #pick{width:auto;flex:1;min-width:150px}
+}
+@media(max-width:790px){
+ .subnav{top:0}
+ .weekPlan{width:auto}
+ .profileNav #pick{width:calc(100% - 124px);flex:auto}
+ .profileTabs,.profileNav #nutritionMenu{width:100%}
+ .profileTabs button{flex:1;padding-inline:4px;font-size:12px}
+ .teamNav button,.teamNav select{flex:1;font-size:12px}
+ .statusLine{grid-template-columns:22px 1fr auto;gap:8px}
+ .statusLine span:last-child{grid-column:2/-1;font-size:13px}
+ .recap .panelHead{flex-wrap:wrap}
+}
+
+.adimeProgress summary{color:var(--blue);cursor:pointer}
+.adimeProgress #adChk{margin-top:15px}
+.adimeSteps{display:grid;grid-template-columns:repeat(4,1fr)}
+.adimeSteps button{white-space:normal}
+@media(max-width:760px){
+ .adimeSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .adimeSteps button{font-size:12px;padding:8px 4px}
+ .subnav:has(.profileNav){position:static}
+}
