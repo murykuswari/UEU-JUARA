@@ -1,5 +1,18 @@
 # ESA JUARA – Pemantauan atlet dan program UKM
 
+## Panduan pengguna bergambar
+
+Pilih panduan sesuai kebutuhan. Setiap topik dilengkapi tangkapan layar, langkah penggunaan, contoh isian dan cara memeriksa hasilnya. Semua contoh memakai data simulasi.
+
+| Panduan | Isi |
+| --- | --- |
+| [Semua peran · PDF](docs/panduan/Panduan-ESA-JUARA.pdf) | 61 halaman dengan daftar isi yang dapat diklik dan 57 tangkapan layar |
+| [Khusus atlet · PDF](docs/panduan/Panduan-ESA-JUARA-Atlet.pdf) | 31 halaman dari pendaftaran, foto profil dan asesmen hingga jurnal latihan dan umpan balik |
+| [Panduan interaktif · HTML](docs/panduan/Panduan-ESA-JUARA.html?raw=1) | Unduh dan buka di peramban untuk memilih peran, mencari topik dan memperbesar gambar |
+| [Paket 11 panduan · ZIP](docs/panduan/ESA-JUARA-per-peran.zip?raw=1) | Satu PDF per peran, termasuk panduan khusus Admin utama |
+
+Lihat [sumber panduan](docs/panduan/sumber/) untuk menyunting materi dan membuat ulang berkas unduhan.
+
 ## Pembaruan dasbor
 
 - **Rekap per UKM** menampilkan latihan Senin–Minggu. Pilih jumlah sesi untuk membuka jam, jenis dan lokasi. Tanggal kompetisi ditampilkan terpisah. Admin dan pelatih UKM dapat memilih **Isi jadwal / alasan**. Jika tidak ada latihan, pilih **Tidak ada sesi latihan** dan tulis alasan yang dapat dibaca anggota UKM. Untuk menambah sesi pada minggu yang sama, ubah program yang ada.

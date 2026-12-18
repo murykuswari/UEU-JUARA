@@ -1,0 +1,379 @@
+login|Umum|Masuk dengan akun kampus|Halaman awal → Masuk
+Buka alamat **ESA JUARA** yang diberikan pengelola kampus. Jika muncul pilihan akun tanpa kata sandi, Anda sedang menggunakan demo lokal.
+Pilih **Masuk**. Ketik email yang didaftarkan dan kata sandi ESA JUARA, lalu tekan **Masuk** di bawah formulir.
+Cocokkan nama, peran, dan UKM di bagian atas. Jika belum punya akun, pilih **Daftar atlet** atau **Ajukan akun pendamping atau kemahasiswaan**.
+Dina menggunakan dina@example.invalid pada simulasi. Gunakan email sendiri. Alamat dan data dalam panduan ini fiktif.
+Beranda atau Profil saya terbuka. Jika akun staf masih menunggu, hubungi admin utama untuk meninjau pengajuan.
+
+phone|Umum|Temukan menu dan keluar dengan aman|Beranda → Menu → Keluar
+Di komputer, gunakan menu di kiri. Di ponsel, ketuk ikon **☰** di kiri atas. Fitur yang tersedia mengikuti peran dan UKM Anda.
+Pilih **Profil saya** untuk mengubah biodata. Di komputer, Anda juga bisa memilih nama atau foto akun di kanan atas.
+Sesudah menyimpan, tunggu tulisan **Menyimpan…** hilang. Pastikan tidak ada peringatan gagal. Buka kembali data untuk memeriksa hasilnya.
+Pilih **Keluar** di bawah menu setelah selesai, terutama pada perangkat bersama. Tutup tab yang masih menampilkan data pribadi.
+Dina ingin mengecek data terbaru dari pelatih. Ia menunggu kirimannya selesai, lalu memuat ulang halaman dan membuka Program latihan.
+Sesudah keluar, formulir Masuk tampil lagi. Gunakan Panduan di menu untuk melihat bantuan singkat.
+
+demo|Umum|Mencoba dasbor tanpa akun server|File HTML → Masuk → Jelajahi demo admin & peran lain
+Buka berkas HTML demo di peramban. Pilih **Masuk**, lalu **Jelajahi demo admin & peran lain** untuk melihat akun contoh.
+Gunakan **Lihat sebagai** di bagian atas. Pilih peran dan nama pada baris pratinjau. Untuk kembali, pilih **Kembali ke Admin**.
+Jika membuat akun demo sendiri, gunakan peramban dan lokasi berkas yang sama. Pada menu Masuk, pilih nama di **Akun aktif di peramban ini**.
+Demo menyimpan data di peramban. Jangan masukkan identitas asli, foto pribadi, atau catatan kesehatan. Perubahan di demo tidak masuk ke server.
+Coba peran Pelatih, pilih UKM yang tersedia, lalu buka Atlet. Ganti ke Atlet untuk memahami menu yang dilihat anggota.
+Mode lokal menampilkan Verifikasi email. Versi multiakun menampilkan Kontak dan studi. Panduan berikut memakai versi multiakun.
+
+signup|Atlet|Daftar sebagai atlet|Halaman awal → Daftar atlet
+Pilih **Daftar atlet**. Isi nama lengkap sesuai data kampus, NIM, UKM olahraga, dan jenis kelamin. Pastikan UKM sesuai tim tempat berlatih.
+Isi email aktif dan buat kata sandi pribadi minimal 10 karakter. Periksa kembali NIM dan email karena keduanya harus unik.
+Tekan **Daftar & lengkapi profil**. Jika pernah mendaftar, gunakan Masuk. Hubungi admin utama jika NIM atau UKM terdaftar keliru.
+Dina Pratama • NIM 20260014 • UKM Renang • Perempuan • dina@example.invalid. Kata sandi pada gambar disamarkan.
+Setelah pendaftaran berhasil, Profil saya terbuka. Akun atlet langsung aktif dan tidak memerlukan persetujuan staf.
+
+bio|Atlet|Lengkapi biodata dan prestasi|Profil saya → Biodata atlet
+Periksa nama, UKM, cabang olahraga dan NIM. Cabang olahraga mengikuti UKM yang terdaftar pada server.
+Masukkan nomor atau posisi, program studi, angkatan, serta jenis kelamin. Gunakan **cm** untuk tinggi badan dan **kg** untuk berat badan.
+Isi **Tentang saya** dan **Prestasi**. Untuk prestasi, tulis ajang, nomor, hasil dan tahun agar petugas dapat memeriksa catatan dengan mudah.
+Dina • 100 m gaya bebas • Ilmu Gizi • angkatan 2026 • 165 cm • 56 kg. Prestasi ditulis “Finalis renang antarkampus, 2025”.
+Lanjutkan ke foto dan kontak di halaman yang sama. Simpan sebelum berpindah menu agar perubahan tidak hilang.
+
+photo|Umum|Unggah dan atur foto profil|Profil saya → Unggah foto → Atur foto profil
+Tekan **Unggah foto** atau **Ganti foto**. Pilih JPG, PNG atau WebP berukuran maksimal 8 MB. Gunakan foto yang diizinkan pemiliknya.
+Geser foto sampai wajah berada di tengah lingkaran. Gunakan **Perbesar** untuk mengatur jarak. Tekan **Putar 90°** bila perlu.
+Pilih **Atur ulang** untuk mengulang komposisi. Jika sudah pas, tekan **Gunakan foto** lalu simpan profil. Untuk koreksi, tekan **Atur foto**.
+Pada gambar latihan, foto ilustrasi diperbesar menjadi 130%. Sisakan ruang di atas kepala dan periksa apakah dagu masih terlihat.
+Foto baru tampil di Profil saya setelah disimpan dan dibuka kembali. Untuk menghapusnya, pilih Hapus foto lalu simpan.
+
+contact|Atlet|Simpan kontak dan data studi|Profil saya → Kontak (privat)
+Periksa email akun. Masukkan nomor HP yang dapat dihubungi serta tanggal lahir menggunakan pemilih tanggal.
+Lengkapi kontak darurat yang bersedia dihubungi. Pastikan kolom **Program studi** dan **Angkatan** di atas juga sudah terisi.
+Tekan **Simpan & lanjut ke kuesioner**. Jika Kontak dan studi belum dicentang, kembali ke profil dan periksa lagi keempat kolom wajib.
+Ilmu Gizi • 2026 • 080000000000 • 18 April 2006. Contoh kontak darurat “Wali contoh · 080000000001”. Gunakan tanggal sesuai format perangkat.
+Di server, centang Kontak dan studi memerlukan prodi, angkatan, nomor HP, dan tanggal lahir. Foto bukan syarat centang tersebut.
+
+steps|Atlet|Pahami lima langkah awal|Menu utama → Kuesioner
+Buka **Kuesioner**. Periksa dua langkah pertama, yaitu Profil & biodata dan Kontak dan studi. Tekan **Lihat / ubah** bila perlu melengkapinya.
+Pilih **Isi sekarang** pada Asesmen gizi awal. Setelah dikirim, lanjutkan ke Asesmen mental awal dan Asesmen risiko cedera awal.
+Sesudah setiap formulir, kembali melalui **Semua kuesioner** atau menu **Kuesioner**. Periksa centang sebelum membuka formulir berikutnya.
+Pada contoh, Dina melihat 2/5 karena profil dan kontak sudah lengkap. Tiga bagian asesmen masih perlu diisi.
+Angka menunjukkan kelengkapan pengisian. Nilai 5/5 tidak menyatakan bahwa kondisi atlet aman untuk berlatih atau bertanding.
+
+gizi|Atlet|Isi asesmen gizi awal|Kuesioner → Asesmen gizi awal → Isi sekarang
+Pastikan tanggal pengisian benar. Pilih tujuan utama dan isi jumlah makan utama dalam sehari.
+Pilih kebiasaan sarapan, porsi sayur dan buah, konsumsi makanan manis atau gorengan, serta asupan air dalam liter per hari.
+Isi alergi, intoleransi, pantangan dan pola makan khusus. Pilih riwayat diet, siklus haid bila relevan, riwayat cedera tulang, serta keluhan saat latihan.
+Dina memilih Menjaga performa, 3 kali makan utama, sarapan Kadang-kadang, sayur dan buah 2–4 porsi, serta air 2 liter sehari.
+Jawaban yang dipilih ditandai warna biru. Isilah sesuai kebiasaan sendiri. Angka contoh bukan anjuran konsumsi.
+
+giziend|Atlet|Sampaikan kendala makan|Asesmen gizi awal → Bagian akhir formulir
+Tuliskan situasi yang membuat makan atau minum menjadi sulit. Beri keterangan hari, jam dan kaitannya dengan latihan.
+Di **Catatan lain untuk nutrisionis**, ajukan pertanyaan yang ingin dibahas. Periksa ulang semua jawaban dan satuannya.
+Tekan **Kirim asesmen gizi awal** sekali. Tunggu penyimpanan selesai dan kembali ke Kuesioner.
+Kendala “Kuliah hari Rabu selesai 30 menit sebelum latihan.” Catatan “Mohon saran bekal yang praktis.”
+Jika dua langkah profil sudah lengkap, indikator menjadi 3/5. Kiriman dapat diperiksa lewat Gizi → Kiriman & umpan balik.
+
+mental|Atlet|Kenali tiga kuesioner mental awal|Kuesioner → Asesmen mental awal
+Mulai dari **Check-in harian**. Jawab delapan pertanyaan tentang kondisi saat ini, lalu kirim hingga muncul konfirmasi.
+Buka **Mood mingguan**. Nilai 24 kata perasaan sesuai petunjuk. Kembali ke daftar setelah selesai mengirim.
+Lengkapi **Skrining kesehatan mental** yang mencakup PHQ-9 dan GAD-7. Perhatikan rentang waktu dua minggu terakhir.
+Dina sudah mengirim check-in. Ia masih harus mengirim mood dan skrining. Kesiapan tanding merupakan pengisian terpisah menjelang pertandingan.
+Ketiga item di bagian Asesmen mental awal harus dicentang. Isi secara pribadi, tanpa diarahkan untuk memperoleh warna tertentu.
+
+vraag|Atlet|Jawab pertanyaan psikologi|Mental → Isi kuesioner → Check-in harian
+Baca pertanyaan dan periode waktu pada layar. Periksa arti angka paling kiri dan kanan. Skala dapat berbeda antarkuesioner.
+Ketuk satu jawaban yang paling sesuai. Layar maju otomatis. Gunakan **Sebelumnya** untuk meninjau atau memperbaiki jawaban.
+Ikuti indikator nomor pertanyaan sampai halaman **Hampir selesai**. Jangan meninggalkan formulir sebelum pengiriman selesai.
+Pada pernyataan pertama tentang kemampuan fisik, skala bergerak dari 0 “Sama sekali tidak” ke 6 “Sepenuhnya”. Dina memilih 4 sesuai perasaannya saat itu.
+Angka yang tinggi tidak selalu berarti lebih baik. Baca arti setiap pertanyaan, terutama ketika berpindah dari pemulihan ke stres.
+
+msend|Atlet|Kirim dan periksa asesmen mental|Hampir selesai → Kirim jawaban
+Periksa jumlah jawaban. Gunakan kolom **Catatan untuk pelatih** hanya untuk informasi yang siap Anda bagikan. Kolom ini opsional.
+Tekan **Kirim jawaban**. Baca konfirmasi dan pilih **Lihat hasil lengkapnya** jika ingin meninjau hasil. Ulangi untuk setiap kuesioner awal.
+Buka kembali Kuesioner dan periksa centang mental. Jika muncul peringatan mendesak, ikuti instruksi keselamatan di layar dan segera hubungi tenaga profesional.
+Contoh catatan singkat “Besok ada ujian pagi. Saya ingin membahas jadwal latihan.” Sampaikan masalah sensitif secara langsung kepada psikolog.
+Setelah check-in, mood dan skrining tersimpan, langkah mental selesai. Jika urutannya sama dengan contoh, indikator menjadi 4/5.
+hist|Atlet|Laporkan riwayat cedera|Kuesioner → Asesmen risiko cedera awal → Riwayat cedera
+Jawab apakah cedera pernah membuat Anda absen latihan dalam **12 bulan terakhir**. Pilih Ya atau Tidak berdasarkan kejadian sebenarnya.
+Jika Ya, tentukan bagian tubuh, jenis cedera bila diketahui, lama absen, operasi, dan kondisi sekarang. Periksa agar pilihan awal tidak tertinggal tanpa sengaja.
+Nilai nyeri saat ini pada skala 0–10 dan tulis catatan untuk fisioterapis jika perlu. Pilih **Simpan riwayat**.
+Dina tidak pernah absen akibat cedera dalam 12 bulan terakhir dan tidak nyeri saat mengisi. Ia memilih Tidak dan 0.
+Konfirmasi Riwayat cedera tersimpan akan muncul. Lanjutkan ke Wellness pagi dan Keluhan mingguan.
+
+wellness|Atlet|Nilai kondisi tubuh setiap pagi|Risiko cedera → Isi data cedera → Wellness pagi
+Isi sebelum latihan. Beri nilai untuk **kualitas tidur**, **kelelahan**, **stres**, dan **nyeri otot**. Keempat jawaban diperlukan.
+Baca skala 1–7 di setiap baris. Pada kualitas tidur, 1 berarti sangat baik dan 7 sangat buruk. Pada nyeri otot, 1 berarti tidak ada nyeri.
+Periksa keempat pilihan lalu pilih **Simpan wellness**. Ulangi pada pagi berikutnya sesuai kondisi hari itu.
+Tidur 2 • kelelahan 3 • stres 2 • nyeri otot 1. Pada contoh Dina, empat angka tersebut berjumlah 8 dari 28.
+Periksa tab Wellness pagi atau buka Status kesiapan saya. Skala wellness berbeda dari skala mental maupun RPE sesi latihan.
+
+ostrc|Atlet|Laporkan keluhan tujuh hari terakhir|Risiko cedera → Isi data cedera → Keluhan mingguan
+Buka **Keluhan mingguan (OSTRC-H2)**. Pilih bagian tubuh atau masalah utama yang dialami dalam tujuh hari terakhir.
+Tentukan tingkat partisipasi. Jika ada gangguan, jawab semua pertanyaan lanjutan yang muncul tentang dampak pada latihan, performa dan gejala.
+Tekan **Simpan OSTRC**. Ulangi setiap minggu dan segera laporkan keluhan baru yang mendesak kepada tim kesehatan.
+Dina memilih Tidak ada masalah dan Penuh tanpa masalah. Formulirnya lebih pendek karena tidak ada keluhan lanjutan.
+Asesmen risiko cedera awal selesai sesudah Riwayat cedera, Wellness pagi, dan Keluhan mingguan tersimpan. sRPE diisi setelah latihan.
+
+complete|Atlet|Periksa kelengkapan dan rutinitas|Kuesioner → Pengisian rutin
+Cari **5/5 selesai** dan lima tanda centang. Jika ada langkah yang kosong, buka bagian tersebut dan periksa subformulir yang belum dikirim.
+Setiap pagi, isi check-in gizi, check-in mental, dan wellness. Setelah sesi, isi sRPE. Catat makan sesuai permintaan nutrisionis.
+Setiap tujuh hari, perbarui mood dan OSTRC. Lengkapi laporan mingguan sesuai arahan tim. Skrining mental di aplikasi dijadwalkan tiap 14 hari.
+Pada hari pertandingan, pilih Mental → Isi kuesioner → **Kesiapan tanding** sekitar 30–60 menit sebelum bertanding.
+Dina sudah 5/5 pada pendaftaran. Hari berikutnya ia memakai Pengisian rutin tanpa mengulang seluruh asesmen awal.
+Centang awal tetap dapat terlihat setelah tanggal berganti. Periksa tanggal kiriman terakhir pada setiap modul untuk menilai keterbaruan.
+
+daily|Atlet|Isi check-in gizi harian|Kuesioner → Pengisian rutin → Check-in harian
+Periksa tanggal. Catat berat pagi dalam kg setelah berkemih dan sebelum makan bila tersedia. Pilih warna urine yang paling mendekati.
+Isi lama dan kualitas tidur, kelelahan, pegal, suasana hati dan nafsu makan sesuai skala masing-masing.
+Masukkan durasi dan RPE latihan kemarin, jumlah makan serta total minum. Tambahkan keluhan dan catatan yang relevan, lalu pilih **Kirim check-in**.
+Dina memasukkan berat 56 kg, warna urine 2, tidur 8 jam, latihan kemarin 60 menit dan RPE 4. Ia mencatat “Latihan teknik sore ini.”
+Di Kiriman & umpan balik, cocokkan tanggal dan isi. Jika melakukan koreksi pada tanggal sama, periksa riwayat kembali sesudah menyimpan.
+
+meal|Atlet|Buat catatan makan yang bisa ditinjau|Kuesioner → Pengisian rutin → Catatan makan
+Pilih tanggal dan jenis hari, misalnya Latihan, Libur atau Pertandingan. Catat waktu, menu, porsi, dan cara memasak jika diketahui.
+Isi sarapan, makanan selingan, makan siang, asupan sebelum dan saat latihan, setelah latihan, makan malam serta minuman. Catat penggunaan suplemen dengan jujur.
+Periksa total minum dalam liter. Tekan **Kirim catatan makan**. Untuk rincian produk, gunakan formulir Suplemen dan tuliskan merek, dosis serta frekuensinya.
+06.45 · nasi 1 centong, telur dadar 1 butir dan air 1 gelas. 10.00 · pisang 1 buah. 12.30 · nasi 2 centong, ayam panggang 1 potong dan sayur 1 mangkuk.
+Contoh ini menunjukkan cara mencatat porsi yang dimakan. Jangan menjadikannya resep atau target makan pribadi.
+
+program|Atlet|Baca program latihan dari pelatih|Menu utama → Program latihan
+Cocokkan nama UKM. Cari kartu dengan penanda **minggu ini** dan baca tanggal mulai, fase, judul serta kompetisi berikutnya jika ada.
+Periksa hari, jam, jenis latihan, isi sesi, durasi, target RPE dan lokasi. Baca catatan di bawah tabel. RPE menggambarkan seberapa berat sesi terasa.
+Jika tertulis **Tanpa sesi**, baca alasannya. Bila jadwal belum diisi, tanyakan kepada pelatih. Jangan menggunakan jadwal lama tanpa konfirmasi.
+UKM Renang • Senin dan Rabu latihan teknik, Jumat pemulihan • pukul 16.00 • kolam kampus • 60 menit • target RPE 4.
+Rencana sesi berbeda dari catatan pelaksanaan. Jika jadwal berubah, muat ulang halaman dan cocokkan tanggal lagi.
+
+srpe|Atlet|Catat beban setelah berlatih|Risiko cedera → Isi data cedera → Sesi latihan (sRPE)
+Sekitar **30 menit setelah sesi**, pilih tanggal latihan dan masukkan durasi aktual dalam menit. Rentang yang diterima aplikasi adalah 5–300 menit.
+Pilih tingkat berat yang benar-benar dirasakan pada skala CR-10. Nilai ini boleh berbeda dari target pelatih.
+Tekan **Simpan sesi** sekali. Periksa konfirmasi, lalu buka **Status kesiapan saya** untuk melihat ringkasan beban dan wellness.
+Dina berlatih 60 menit dan memilih 4 “Agak berat”. Beban sesi dihitung 60 × 4 = 240 AU, yaitu satuan beban latihan.
+Catat setiap sesi yang benar-benar diikuti. Jika tombol sudah menghasilkan konfirmasi, periksa riwayat sebelum mengirim lagi.
+
+received|Atlet|Temukan tanggapan nutrisionis|Gizi → Kiriman & umpan balik
+Buka **Gizi**, lalu **Kiriman & umpan balik**. Lihat jumlah kiriman 30 hari, berapa yang sudah dibaca dan jumlah umpan balik.
+Baca **Umpan balik terbaru**. Cocokkan jenis formulir dan tanggal pada Riwayat kiriman agar respons diterapkan pada isian yang benar.
+Kerjakan tindak lanjut yang diminta. Bila belum ada balasan, pastikan kiriman tercatat, lalu konfirmasikan ke pendamping bila perlu.
+Dina melihat pesan “Terima kasih, Dina. Catat waktu makan pada hari latihan.” Ia memilih Kuesioner → Catatan makan untuk melanjutkan.
+Status dibaca berarti kiriman sudah ditinjau. Program gizi yang disetujui berada di tab Program gizi saya.
+
+approved|Atlet|Jalankan program gizi yang disetujui|Gizi → Program gizi saya
+Baca **Pesan dari nutrisionis** jika tersedia. Cari bagian **Program yang harus dijalankan** dan periksa status tiap rekomendasi.
+Baca tindakan, penanggung jawab, durasi, dan indikator pemantauan. Bedakan pekerjaan yang masih berjalan dari yang sudah selesai.
+Periksa **Data yang masih perlu Anda isi**. Gunakan Isi data atau Pengisian rutin untuk mengirim informasi yang diminta.
+Jurnal makan hari latihan • status Disetujui • durasi 7 hari. Dina mencatat jam makan dan waktu latihan untuk dibahas saat konsultasi berikutnya.
+Jika program kosong, belum tentu ada kesalahan. Tanyakan apakah nutrisionis sudah menyetujui rekomendasi dan membagikan catatan.
+
+mymental|Atlet|Baca pesan psikolog dan hasil mental|Mental → Dasbor mental saya
+Buka **Dasbor mental saya**. Periksa apakah check-in hari ini sudah masuk, kapan mood terakhir diisi dan apakah ada pesan psikolog.
+Tinjau grafik pemulihan dan stres pada beberapa hari. Bila grafik masih kosong, cek tanggal pengisian dan lengkapi pengukuran rutin.
+Tindak lanjuti pesan dengan menghubungi psikolog melalui jalur resmi tim. Bila merasa tidak aman atau berada dalam bahaya, segera minta bantuan langsung.
+Dina menerima pesan “Mari pilih waktu untuk membahas jadwal ujian dan latihan.” Ia menghubungi psikolog untuk menjadwalkan pertemuan.
+Hasil skrining adalah petunjuk untuk berdiskusi. Hindari membuat kesimpulan klinis dari warna atau satu skor.
+
+myphys|Atlet|Periksa kesiapan dan pesan fisioterapis|Risiko cedera → Status kesiapan saya
+Lihat status latihan dan bertanding. Baca **Saran untuk Anda** dan pesan dari fisioterapis, lalu periksa tanggal data yang mendasarinya.
+Tinjau daftar pengisian dan grafik beban. Jika data belum lengkap, gunakan tombol pengisian yang tersedia.
+Sampaikan perubahan kondisi kepada fisioterapis dan pelatih. Keputusan kembali berlatih atau bertanding memerlukan penilaian tim yang berwenang.
+Dina menerima arahan untuk mencatat keluhan saat berenang dan menghubungi tim bila kondisi berubah. Ia telah menyimpan satu sesi 240 AU.
+Status otomatis bukan izin medis. Bila ada nyeri berat atau kondisi darurat, hentikan aktivitas dan cari bantuan segera.
+
+cards|Atlet|Kenali pendamping UKM|Manajemen → Pendamping
+Pilih **Pendamping**. Lihat kelompok pelatih, nutrisionis, psikolog dan fisioterapis sesuai penugasan yang terlihat.
+Periksa nama, UKM dan keahlian. Gunakan **Unduh kartu profil** bila membutuhkan salinan profil pendamping yang diizinkan.
+Untuk pertanyaan tentang jadwal, hubungi pelatih. Untuk asupan, kondisi mental atau keluhan fisik, gunakan jalur resmi dengan pendamping bidang tersebut.
+Dina melihat Raka Putra sebagai pelatih UKM Renang. Ia memeriksa nama UKM sebelum menanyakan perubahan jam sesi Rabu.
+Kartu memuat informasi profil yang tersedia. Nomor STR/SIP tidak dicetak. Jika pendamping keliru, laporkan penugasan kepada admin utama.
+team|Staf|Ajukan akun staf atau kemahasiswaan|Masuk → Ajukan akun pendamping atau kemahasiswaan
+Pilih **Ajukan akun pendamping atau kemahasiswaan**. Isi nama lengkap dan pilih peran sesuai surat tugas. Gunakan satu akun per orang.
+Pilih UKM yang diajukan jika kolomnya muncul. Biro Kemahasiswaan, Kabag Prestasi dan Admin Kemahasiswaan memiliki cakupan seluruh UKM.
+Isi email serta kata sandi minimal 10 karakter, lalu tekan **Ajukan akses**. Tunggu verifikasi admin utama sebelum masuk.
+Raka Putra memilih Pelatih dan UKM Renang. Jika juga melatih UKM lain, ia meminta admin utama memeriksa penugasan tambahannya.
+Pesan Pengajuan diterima menandakan akun menunggu. Hak Admin ditetapkan admin utama melalui Kelola akses, bukan pilihan pendaftaran mandiri.
+
+staffbio|Staf|Isi profil dan periksa penugasan|Masuk → Profil saya
+Sesudah disetujui, masuk dengan email dan kata sandi sendiri. Buka **Profil saya** dan pastikan nama, peran serta cakupan UKM sesuai tugas.
+Isi gelar atau profesi, keahlian, deskripsi dan kontak yang relevan. Pelatih dapat mengisi lisensi. Isikan hanya kualifikasi yang dimiliki.
+Tambahkan foto. Untuk menampilkan Instagram pada kartu pendamping, isi nama pengguna dan pilih **Tampilkan**. Jika tidak ingin membagikannya, pilih Sembunyikan.
+Pilih **Simpan profil**. Pendamping dapat memeriksa hasil melalui menu Pendamping dan mengunduh kartu masing-masing.
+Raka • S.Or. • keahlian teknik gaya bebas • UKM Renang. Lisensi dan akun media sosial pada gambar hanya contoh.
+Jika peran atau UKM salah, minta admin utama mengoreksi penugasan. Mengedit deskripsi profil tidak mengubah hak akses.
+
+coach|Staf|Buka atlet yang tepat|Atlet → Direktori atlet → Pilih nama
+Pilih UKM di bagian atas bila ada beberapa penugasan. Buka **Atlet**, cari nama atau cabang olahraga dan pilih kartu atlet.
+Cocokkan nama serta UKM di ringkasan. Gunakan tab **Gizi**, **Mental**, atau **Cedera** yang tersedia untuk peran Anda.
+Gunakan pemilih nama untuk berpindah atlet. Periksa nama kembali sebelum menyimpan catatan. Tekan **Daftar atlet** untuk kembali ke daftar.
+Raka memilih Dina Pratama dari UKM Renang. Ia membuka Cedera untuk menuliskan pengamatan sesi. Petugas administrasi hanya melihat profil umum.
+Data kosong atau status Belum dinilai dapat berarti akses terbatas. Konfirmasikan pada pendamping terkait sebelum meminta atlet mengisi ulang.
+
+plan|Pelatih|Susun program latihan mingguan|Program latihan → + Program minggu ini
+Pilih UKM yang dilatih. Tekan **+ Program minggu ini** atau **Ubah minggu ini** jika sudah ada program. Periksa tanggal Senin awal minggu.
+Isi judul, fase dan catatan. Tanggal kompetisi berikutnya diisi terpisah dari tanggal sesi latihan.
+Pilih **Ada sesi latihan**. Periksa setiap baris bawaan. Isi tanggal, jam, jenis, durasi, target RPE 1–10, lokasi dan isi latihan. Tambah atau hapus sesi sesuai kebutuhan.
+Tekan **Simpan program**. Periksa jadwal yang muncul, lalu buka Beranda → Rekap per UKM untuk mengecek rincian sesi.
+UKM Renang • Teknik gaya bebas • Senin 16.00 • 60 menit • RPE 4 • Kolam kampus. Isi sesi “Latihan pernapasan dan gerak lengan”.
+Seluruh anggota UKM melihat program. Gunakan catatan umum dan hindari menulis informasi kesehatan pribadi.
+
+off|Pelatih|Catat minggu tanpa latihan|Program latihan → Ubah minggu ini → Status latihan
+Pastikan UKM dan minggu sudah benar. Jika seluruh sesi ditiadakan, pilih **Tidak ada sesi latihan**.
+Isi **Alasan tanpa sesi** secara spesifik. Sertakan tindak lanjut dan kapan informasi berikutnya akan diberikan. Hapus catatan sesi lama yang tidak lagi sesuai.
+Periksa ulang sebelum memilih **Simpan program**. Opsi tanpa sesi mengosongkan jadwal minggu itu. Bila hanya satu sesi batal, ubah sesi terkait saja.
+“Kolam ditutup untuk perawatan. Jadwal pengganti akan diumumkan Jumat.” Jika alasannya belum diketahui, konfirmasikan lebih dulu.
+Di rekap UKM muncul Tanpa sesi beserta alasan. Status Belum terjadwal berarti jadwal atau keterangan belum dicatat.
+
+coachnote|Pelatih|Catat hasil pengamatan di lapangan|Atlet → Pilih nama → Cedera → Catatan pelatih
+Bandingkan sesi yang direncanakan dengan kehadiran dan respons nyata atlet. Buka **Cedera** pada atlet yang benar dan gulir ke Catatan pelatih.
+Isi pilihan seleksi bila relevan. Pisahkan **Observasi di lapangan** dari **Rencana latihan untuk atlet**. Hindari menulis diagnosis.
+Pilih **Simpan catatan**. Untuk meninjau tim, buka Mental → Kesiapan mental tim atau Risiko cedera → Kesiapan skuad sesuai akses.
+Observasi “Dina menyelesaikan sesi sesuai durasi.” Rencana “Rabu latihan teknik pukul 16.00. Bawa papan latihan.”
+Fisioterapis dapat melihat observasi pada akun yang ditugaskan. Pastikan perubahan penting juga disampaikan langsung melalui jalur resmi.
+
+fb|Nutrisionis/Dietisien|Tinjau kiriman dan beri umpan balik|Gizi → Data masuk
+Saring menurut UKM, atlet atau jenis kiriman. Cocokkan tanggal dan nama atlet sebelum menanggapi asesmen gizi atau check-in.
+Gulir ke kiriman yang dipilih. Baca jawaban, perhatikan kendala dan tentukan satu langkah yang bisa dilakukan atlet.
+Ketik pesan lalu pilih **Kirim umpan balik**. Gunakan **Tandai dibaca** bila hanya menandai tinjauan. Periksa hasil pada kiriman tersebut.
+“Terima kasih, Dina. Catat waktu makan pada hari latihan.” Pesan ini merespons kebutuhan mempelajari jeda antara kuliah dan sesi renang.
+Atlet dapat membacanya di Gizi → Kiriman & umpan balik. Bedakan komentar untuk satu kiriman dari rekomendasi program.
+
+adime|Nutrisionis/Dietisien|Mulai asesmen ADIME|Gizi → Input nutrisionis → Asesmen ADIME
+Pilih atlet di bagian atas. Tinjau persentase kelengkapan dan uraian bagian yang belum diisi. **Cek ADIME** membantu memprioritaskan atlet di tingkat tim.
+Pilih **A · Asesmen**. Tahap selanjutnya ialah D · Diagnosis, I · Intervensi, dan M/E · Monitoring untuk pemantauan dan evaluasi.
+Bila membuka dari profil atlet, pilih **Gizi** lalu pilih Input nutrisionis atau ADIME pada menu gizi atlet. Periksa riwayat kiriman sebelum mengisi.
+Pada akun Dina, asesmen menampilkan data energi, makronutrien dan hidrasi yang perlu ditinjau. Nutrisionis mengumpulkan data yang belum tersedia.
+Persentase menunjukkan kelengkapan dokumentasi. Jangan mengisi nilai perkiraan atau nol hanya demi mencapai 100%.
+
+assess|Nutrisionis/Dietisien|Lengkapi asesmen dan diagnosis gizi|ADIME → A · Asesmen → D · Diagnosis
+Periksa identitas, tanggal, nomor pertandingan, fase dan beban latihan. Bandingkan jawaban atlet dengan program pelatih.
+Masukkan pengukuran, asupan, dan temuan yang tersedia sesuai satuan. Periksa waktu pengukuran sebelum memilih **Pakai sebagai BB hari ini**.
+Buka **D · Diagnosis**. Tinjau saran dan bukti. Jika berwenang dan datanya cukup, gunakan **+ PES manual** untuk menulis masalah, penyebab, serta tanda atau gejala.
+Dina • 100 m gaya bebas • 3 sesi per minggu • 60 menit per sesi. Keterangan kuliah berakhir 30 menit sebelum latihan perlu dikonfirmasi saat wawancara.
+Jangan menetapkan diagnosis hanya dari satu jawaban atau warna otomatis. Tinjau kembali masalah aktif sebelum merencanakan intervensi.
+
+monitor|Nutrisionis/Dietisien|Catat intervensi dan kunjungan|ADIME → I · Intervensi → M/E · Monitoring
+Periksa usulan intervensi berdasarkan asesmen. Tulis tujuan terukur, rencana makan, edukasi, konseling atau koordinasi yang relevan. Tandai hanya tindakan yang sudah dilakukan.
+Buka **M/E · Monitoring**. Gunakan **Buat indikator dari PES** atau **+ Indikator**. Catat nilai awal, target, capaian terkini dan keputusan pemantauan.
+Periksa tanggal kunjungan, lalu pilih **Simpan kunjungan ke riwayat** di akhir sesi. Tunggu penyimpanan sebelum membuka profil gizi.
+Contoh indikator “Catatan waktu makan pada hari latihan”. Target yang disepakati “Tiga hari latihan tercatat dalam satu minggu”.
+Riwayat membentuk grafik profil gizi. Menyimpan ulang pada tanggal kunjungan yang sama dapat mengganti catatan tanggal tersebut.
+
+share|Nutrisionis/Dietisien|Bagikan kesimpulan kepada atlet|Gizi per atlet → Kesimpulan & program
+Pilih atlet yang sesuai. Buka **Tulis catatan kesimpulan nutrisionis** atau Ubah catatan jika sudah ada.
+Tulis tindakan yang disepakati dan kapan hasilnya akan ditinjau. Gunakan bahasa yang mudah dipahami atlet.
+Untuk membagikannya, centang **Tampilkan ke atlet di “Program saya”**, lalu pilih **Simpan catatan**. Periksa label bahwa catatan dibagikan.
+“Dina akan mencatat waktu makan dan jadwal latihan selama 7 hari untuk ditinjau bersama.”
+Atlet melihat catatan di Program gizi saya. Persetujuan rekomendasi dilakukan secara terpisah di bagian bawah halaman.
+
+addrec|Nutrisionis/Dietisien|Terbitkan rekomendasi yang disepakati|Kesimpulan & program → Rekomendasi program untuk atlet
+Periksa rekomendasi yang tersedia. Bila perlu, pilih **+ Tambah rekomendasi sendiri**. Isikan judul dan satu tindakan per baris.
+Tetapkan penanggung jawab, durasi, indikator dan prioritas. Tekan **Tambah rekomendasi** satu kali, lalu cari judulnya dalam daftar.
+Sesudah ditinjau, ubah status dari **Usulan** menjadi **Disetujui** atau **Berjalan**. Gunakan Selesai jika program telah dituntaskan.
+“Jurnal makan hari latihan” • Nutrisionis dan atlet • 7 hari • indikator “Catatan hari latihan tersedia”.
+Cocokkan judul dan status di halaman atlet. Bila program belum muncul, periksa atlet yang dipilih, status rekomendasi dan penyimpanan server.
+
+psikolog|Psikolog|Prioritaskan tindak lanjut mental|Mental → Dasbor psikolog
+Periksa UKM dan tanggal. Lihat jumlah check-in, ringkasan tingkat perhatian dan daftar **Perlu tindak lanjut**.
+Cari atlet, bandingkan tanggal pengisian, pemulihan, stres, mood dan skrining. Pilih **Lihat** untuk meninjau detail.
+Konfirmasikan konteks langsung dengan atlet. Bila ada tanda bahaya, ikuti protokol keselamatan dan rujukan kampus tanpa menunggu isian berikutnya.
+Dina menulis bahwa ada ujian pagi. Psikolog memeriksa jawaban dan mengajak Dina membahas jadwal. Warna saja tidak cukup untuk menetapkan diagnosis.
+Catat tanggal, sumber informasi, dan kebutuhan tindak lanjut. Hasil skrining hanya digunakan sesuai kompetensi dan kewenangan.
+
+psnote|Psikolog|Pisahkan pesan dan catatan sesi|Mental → Detail & catatan → Catatan psikolog
+Isi **Pesan untuk atlet** dengan arahan yang mudah ditindaklanjuti. Tulis kebutuhan operasional untuk pelatih tanpa uraian klinis.
+Periksa tingkat otomatis. Atur level manual atau status pendampingan hanya berdasarkan penilaian profesional dan prosedur yang berlaku.
+Gunakan **Catatan sesi** untuk informasi minimum yang diperlukan. Admin juga memiliki akses. Pilih **Simpan catatan** dan periksa hasilnya.
+Untuk Dina “Mari pilih waktu untuk membahas jadwal ujian dan latihan.” Untuk pelatih “Mohon konfirmasi jadwal Rabu bersama atlet.”
+Atlet membaca pesan melalui Dasbor mental saya. Konfirmasikan koordinasi penting secara langsung karena akses pesan pelatih pada server terbatas.
+
+fisio|Fisioterapis|Tinjau kesiapan fisik atlet|Risiko cedera → Dasbor fisioterapis
+Periksa UKM, kondisi skuad, **Peringatan**, keluhan, serta tahap kembali bertanding. Pilih **Buka** atau pilih nama atlet.
+Di detail, periksa riwayat cedera, OSTRC-H2, wellness, beban sRPE dan catatan pelatih. Perhatikan jumlah hari yang tersedia.
+Bandingkan keluhan dengan hasil pemeriksaan. Data satu sesi belum cukup untuk menyimpulkan tren beberapa minggu.
+Dina memiliki satu sesi 60 menit pada RPE 4. Fisioterapis mencocokkan beban 240 AU dengan pengamatan pelatih sebelum menilai kesiapan.
+Jika muncul tanda bahaya atau ada perbedaan data, lakukan klarifikasi dan tindak lanjut sesuai protokol layanan.
+
+fsnote|Fisioterapis|Simpan penilaian dan arahan|Risiko cedera → Detail & penilaian klinis
+Gulir ke **Penilaian klinis**. Masukkan kondisi, bagian tubuh dan hasil pengukuran yang benar-benar tersedia. Biarkan kolom yang belum diukur kosong.
+Tentukan tahap kembali bertanding berdasarkan evaluasi. Jika mengganti level otomatis, tuliskan alasan klinisnya sesuai protokol.
+Pisahkan **Pesan untuk pelatih** dari **Pesan untuk atlet**. Tekan **Simpan penilaian**. Pastikan hasil tersimpan pada nama yang benar.
+Untuk pelatih “Konfirmasi kondisi atlet sebelum sesi berikutnya.” Untuk Dina “Catat keluhan yang muncul saat berenang dan hubungi tim bila ada perubahan.”
+Atlet membuka Status kesiapan saya. Sampaikan pembatasan latihan secara langsung kepada pelatih. Jangan mengandalkan perubahan warna di layar.
+club|Pengurus UKM|Periksa anggota UKM Anda|Beranda → UKM olahraga → Nama UKM
+Masuk sebagai **Pengurus UKM**. Pastikan UKM yang tampil sesuai penugasan. Pilih nama UKM untuk melihat anggota terdaftar.
+Buka **Atlet** untuk mencari anggota menggunakan nama, NIM atau prodi. Pilih kartu atlet untuk memeriksa identitas, nomor pertandingan dan prestasi.
+Buka **Program latihan** untuk mengonfirmasi jadwal kepada anggota. Sampaikan koreksi jadwal kepada pelatih dan koreksi penugasan kepada admin utama.
+Budi memilih UKM Renang dan menemukan Dina Pratama dari Ilmu Gizi. Ia memeriksa apakah jadwal Rabu pukul 16.00 sudah tersedia.
+Akses pengurus terbatas pada UKM yang ditugaskan. Pengurus tidak mengubah peran atau membaca jawaban asesmen kesehatan.
+
+biro|Biro Kemahasiswaan|Tinjau seluruh UKM olahraga|Beranda → UKM olahraga → Direktori atlet
+Masuk sebagai **Biro Kemahasiswaan**. Pilih **Semua UKM** untuk melihat cakupan universitas. Cocokkan jumlah atlet dan jumlah UKM.
+Pilih kartu UKM yang ingin ditinjau. Buka **Direktori atlet** bila perlu menelusuri nama dan program studi lintas unit.
+Gunakan **Program latihan** untuk memeriksa ketersediaan jadwal. Sampaikan kebutuhan tindak lanjut kepada pengurus atau pelatih terkait.
+Pada data simulasi ada 8 UKM dan 1 atlet. Petugas memilih UKM Renang untuk mencocokkan daftar anggota dan program mingguan.
+Biro memiliki akses administratif lintas UKM. Daftar ini tidak mencakup jawaban kesehatan. Angka nol perlu dikonfirmasi sebelum menyimpulkan UKM tidak aktif.
+
+bureau|Biro Kemahasiswaan|Periksa pelaksanaan program UKM|Program latihan → Pilih UKM
+Pilih UKM di bagian atas atau melalui daftar pada halaman Program latihan. Pastikan nama UKM dan minggu yang tampil benar.
+Baca judul, fase, jumlah sesi, lokasi serta catatan. Bedakan sesi latihan, tanggal kompetisi dan alasan minggu tanpa sesi.
+Gunakan data sebagai bahan koordinasi. Minta penjelasan kepada pelatih jika jadwal belum lengkap. Untuk unit lain, kembalikan filter ke Semua UKM.
+Renang memiliki tiga sesi terjadwal di kolam kampus. Biro dapat mengecek kesesuaian jam dengan ketersediaan fasilitas.
+Tabel menunjukkan rencana. Untuk memastikan kehadiran atau pelaksanaan, konfirmasikan kepada penanggung jawab UKM.
+
+achievement|Kabag Prestasi|Telusuri prestasi dan jadwal atlet|Atlet → Direktori atlet → Profil atlet
+Gunakan filter **Semua UKM** atau pilih satu UKM. Cari nama atau NIM, kemudian pilih kartu atlet.
+Cocokkan nama, NIM, prodi, angkatan, cabang dan nomor pertandingan. Baca bagian **Prestasi**.
+Buka **Program latihan** untuk melihat persiapan tim. Bila prestasi perlu dibuktikan, mintalah dokumen pendukung melalui prosedur resmi kampus.
+Kabag Prestasi memeriksa Dina Pratama, NIM 20260014, nomor 100 m gaya bebas. Catatan profil berbunyi “Finalis renang antarkampus, 2025”.
+Prestasi di profil adalah keterangan yang dicatat pengguna. Profil tidak membuktikan verifikasi sertifikat dan tidak memberikan izin medis untuk bertanding.
+
+search|Admin Kemahasiswaan|Cocokkan data mahasiswa lintas UKM|Atlet → Direktori atlet → Pencarian
+Masuk sebagai **Admin Kemahasiswaan**. Pilih Semua UKM agar hasil tidak dibatasi oleh filter sebelumnya.
+Cari menggunakan NIM, nama, program studi atau UKM. Pilih profil yang cocok lalu bandingkan identitas dengan catatan resmi.
+Minta atlet memperbarui data yang dapat dieditnya. Jika ada kesalahan NIM, UKM terdaftar atau hak akses, teruskan kepada admin utama melalui jalur resmi.
+Vina mengetik 20260014. Hasil yang sesuai adalah Dina Pratama, UKM Renang, Ilmu Gizi. Ia mencocokkan NIM sebelum menghubungi atlet.
+Admin Kemahasiswaan dapat melihat daftar seluruh UKM dan profil umum. Menu Kelola akses hanya tersedia untuk admin utama.
+
+admin|Admin|Pantau kondisi dan tindak lanjut|Beranda → Filter UKM → Prioritas tindak lanjut
+Pastikan peran di kanan atas bertuliskan **Admin**. Mulai dari Semua UKM, lalu periksa total atlet, UKM, pendamping, dan jumlah yang perlu perhatian.
+Pilih **Lihat semua** pada prioritas atau buka nama atlet. Tinjau area yang perlu diklarifikasi tanpa menetapkan diagnosis sendiri.
+Koordinasikan tindak lanjut dengan tenaga sesuai bidangnya. Gunakan **Ringkasan eksekutif** untuk memeriksa gambaran keseluruhan.
+Adi melihat satu atlet dalam daftar prioritas. Ia memeriksa tanggal data dan meminta nutrisionis memeriksa kelengkapan asesmen.
+Admin mempunyai akses data luas. Buka hanya data yang diperlukan untuk tugas Anda. Penetapan peran merupakan wewenang admin utama.
+
+recap|Admin|Baca rekap dan periksa jadwal|Beranda → Rekap per UKM
+Gulir ke **Rekap per UKM**. Cocokkan rentang tanggal, nama UKM, pelatih, jumlah atlet, indikator level 3–4 dan kelengkapan.
+Pilih jumlah sesi untuk membuka tanggal, jam, jenis dan lokasi. Klik **Buka program latihan** jika perlu melihat rincian.
+Jika jadwal kosong, koordinasikan dengan pelatih. Pilih **Isi jadwal / alasan** hanya setelah rencana atau kendala dipastikan.
+Pada baris UKM Renang terlihat 3 sesi pada Senin, Rabu dan Jumat. UKM lain yang belum memiliki pelatih memerlukan pemeriksaan penugasan.
+Kolom Gizi, Mental dan Cedera dapat menghitung orang yang sama. Jangan menjumlahkan ketiganya sebagai total atlet unik.
+
+updateclub|Admin|Perbarui informasi UKM|UKM olahraga → Nama UKM → Ubah logo & deskripsi
+Cari UKM terlebih dahulu agar tidak membuat duplikat. Untuk UKM baru, isi Nama UKM serta Cabang olahraga lalu tekan **+ Buat UKM**.
+Untuk unit yang sudah ada, pilih namanya, tekan **Ubah logo & deskripsi**, lalu periksa identitas, deskripsi dan logo yang akan digunakan.
+Pilih **Simpan**. Buka ulang UKM. Bila ada perubahan jadwal, perbarui juga Program latihan bersama pelatih.
+UKM Renang • cabang Renang • deskripsi “Sesi teknik setiap Senin dan Rabu di kolam kampus.” Tambahkan hanya informasi yang disepakati pengurus.
+Deskripsi bersifat umum. Jadwal resmi tetap dicatat di Program latihan. Jangan menghapus UKM sebagai cara memperbaiki kesalahan ejaan.
+
+executive|Admin|Tinjau laporan eksekutif|Beranda → Ringkasan eksekutif
+Tentukan cakupan UKM terlebih dahulu. Pilih **Ringkasan eksekutif** dan periksa tanggal, jumlah atlet serta unit yang tercakup.
+Bandingkan kelengkapan asesmen dan jumlah atlet yang perlu tindak lanjut. Konfirmasi dengan pendamping bila data belum lengkap.
+Jika berwenang, pilih **Unduh ringkasan (HTML)**. Simpan laporan di lokasi yang disetujui. Batasi distribusi karena laporan dapat memuat informasi pribadi.
+Contoh rapat “Satu UKM telah mengisi jadwal minggu ini. Tindak lanjut berikutnya ialah menghubungi pelatih UKM yang belum mengisi.”
+Pada versi server, verifikasi email melalui OTP belum aktif. Jangan memakai angka OTP sebagai ukuran kelengkapan profil server.
+
+access|Admin utama|Tinjau akun yang menunggu|Manajemen → Kelola akses
+Masuk dengan akun admin utama yang dibuat ketika server disiapkan. Buka **Kelola akses** dan pilih **Muat ulang akun** untuk melihat pengajuan baru.
+Pilih filter **Menunggu persetujuan** atau cari nama, email, NIM atau UKM. Tekan **Tinjau** pada akun yang sesuai.
+Verifikasi identitas, jabatan dan cakupan tugas melalui catatan resmi. Jangan menyetujui hanya berdasarkan nama tampilan atau alamat email.
+Pengajuan Raka Putra tercatat sebagai Pelatih, UKM Renang. Admin utama membandingkannya dengan surat penugasan sebelum memberi akses.
+Status Menunggu belum memungkinkan staf masuk. Admin biasa dan Admin Kemahasiswaan tidak memiliki menu persetujuan.
+
+grant|Admin utama|Tetapkan peran dan UKM|Kelola akses → Tinjau → Atur peran
+Pilih satu **Peran pengguna**. Untuk pelatih, nutrisionis, psikolog, fisioterapis dan pengurus, pilih UKM sesuai penugasan.
+Gunakan **Semua UKM, termasuk UKM baru** hanya bila memang berwenang lintas unit. Untuk peran Atlet, pastikan UKM, NIM dan jenis kelamin benar.
+Periksa **Status akun → Aktif** dan ringkasan cakupan. Tekan **Setujui & simpan** untuk pengajuan baru. Minta pemilik akun masuk dengan emailnya.
+Raka Putra → Pelatih → UKM Renang → Aktif. Hanya kotak UKM Renang yang dicentang. Ringkasan menunjukkan satu UKM dipilih.
+Periksa daftar akun dan minta staf mengonfirmasi UKM yang terlihat. Perubahan peran membatalkan sesi server pengguna tersebut.
+
+change|Admin utama|Ubah atau nonaktifkan akses|Kelola akses → Cari pengguna → Atur peran
+Untuk akun aktif, pilih **Atur peran**. Periksa kembali nama dan email agar perubahan diterapkan pada orang yang benar.
+Sesuaikan peran atau daftar UKM. Bila tugas berakhir, pilih **Nonaktif** pada Status akun. Jangan menonaktifkan akun hanya karena salah filter.
+Periksa dampak perubahan, lalu tekan **Simpan akses**. Minta pengguna menutup halaman lama dan masuk kembali jika akunnya tetap aktif.
+Jika penugasan Raka beralih dari Renang ke Atletik, setelah verifikasi hapus centang Renang, centang Atletik dan simpan. Jangan biarkan dua UKM dipilih tanpa penugasan.
+Cari kembali nama pengguna dan periksa status serta cakupannya. Akun admin utama terkunci untuk menjaga akses pengelolaan.
